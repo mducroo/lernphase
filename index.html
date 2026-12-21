@@ -626,8 +626,8 @@ const CHEAT={d:1,l:1};
 const fg=g=>(Math.round(g*4)/4).toFixed(2).replace(/0$/,'');
 function parseScore(str){const m=String(str||'').replace(/,/g,'.').match(/(\d+(?:\.\d+)?)\s*(?:\/\s*(\d+(?:\.\d+)?))?/);return m?{x:+m[1],max:m[2]?+m[2]:null}:null}
 function gradeOf(s,str){const q=parseScore(str);if(!q||!SCALE[s])return null;const max=q.max||SCALE[s].max;const sc=SCALE[s==='a'&&max<=60?'at':s],x=q.x/max*sc.max,P=sc.pts;let g=P[0][1];if(x>=P[P.length-1][0])g=6;else if(x>P[0][0])for(let i=1;i<P.length;i++){if(x<=P[i][0]){const a0=P[i-1][0],g0=P[i-1][1],a1=P[i][0],g1=P[i][1];g=g0+(x-a0)/(a1-a0)*(g1-g0);break}}g=Math.min(6,Math.max(1,g));return{g:Math.round(g*4)/4,raw:g,x:q.x,max}}
-function defMax(s,p){const ts=allTasks().filter(t=>t.s===s&&(t.k==='x'||t.k==='xp')&&paperOf(t)===p);if(s==='a')return ts.some(t=>t.k==='x'&&t.b>=240)?120:60;if(s==='l')return /HS2[5-9]|FS2[6-9]/.test(p)?50:100;return SCALE[s].max}
-const shortP=p=>p.replace('Mock · Part I','Mock I').replace(/^Mock (HS|FS)/,'M·$1');
+function defMax(s,p){if(s==='a'&&p===MOCK)return 120;const ts=allTasks().filter(t=>t.s===s&&(t.k==='x'||t.k==='xp')&&paperOf(t)===p);if(s==='a')return ts.some(t=>t.k==='x'&&t.b>=240)?120:60;if(s==='l')return /HS2[5-9]|FS2[6-9]/.test(p)?50:100;return SCALE[s].max}
+const shortP=p=>p.replace('Mock I + II','Mock I+II').replace(/^Mock (HS|FS)/,'M·$1');
 const MSNAP=[{"id": "6jC95C436m3gWPJf", "s": "e", "topic": "Loop mechanics", "paper": "Square Grid (drill)", "logged": "2026-11-23", "what": "size++ vs ++size, bounds size vs size-1, moved rowStart before processing the row, forgot to reset rowStart (4+ times, cost the most time)", "fix": "Hand-trace size 1 and size 2 in a small table before running. Grid walk: process, then step", "cheat": false, "redone": false}, {"id": "6jC95C3rfQpQHVm7", "s": "e", "topic": "Return values", "paper": "Square Grid (drill)", "logged": "2026-11-23", "what": "Called non-void methods and threw the result away: Helper(...); IsSquare(...) in a loop; curr.getRight(); (3 times, compiles and looks fine)", "fix": "A non-void call alone on a line is suspect: where does the result go?", "cheat": false, "redone": false}, {"id": "6jC95C6MWWWv3cW7", "s": "e", "topic": "Spec → code", "paper": "Square Grid (drill)", "logged": "2026-11-23", "what": "Coded before translating the definition: checked one corner, then edges and a zigzag, instead of every 2×2 block (2 times)", "fix": "Turn each bullet of the definition into one check before writing code", "cheat": false, "redone": false}, {"id": "6jC95C55Mgvm9wM7", "s": "e", "topic": "Edge cases", "paper": "Square Grid (drill)", "logged": "2026-11-23", "what": "null == null passed a check; self-loop and 2-node cycle returned 2 instead of 1; treated 'passes the given tests' as done (3 times)", "fix": "Always test: smallest case, a missing edge, a self-loop, a 2-cycle", "cheat": false, "redone": false}, {"id": "6jC95C7J4Xxx784f", "s": "e", "topic": "Graph walks", "paper": "Square Grid (drill)", "logged": "2026-11-23", "what": "while (d.getDown() != null) hangs on a cycle", "fix": "Every graph walk needs a counter bound or a visited set", "cheat": false, "redone": false}];
 const MILES=[['2026-12-18','Last lecture day'],['2026-12-19','Lernphase starts'],['2026-12-21','First exam pairs'],['2026-12-24','Break until Fri 1 Jan'],['2027-01-02','Back, light re-entry day'],['2027-01-10','Alarm moves to 07:30'],['2027-01-16','Alarm moves to 07:00'],['2027-01-26','AuD lock-in starts'],['2027-02-03','AuD exam'],['2027-02-06','EProg exam'],['2027-02-10','LinAlg exam'],['2027-02-13','DM exam · the last one']];
 
@@ -672,8 +672,10 @@ const getM=()=>(live?live.mistakes:mlist());
 const getS=()=>(live?live.scores:slist());
 
 /* papers */
+const MOCK='Mock I + II';
+const isMock=t=>t.s==='a'&&/AuD mock\b.*Part I/i.test(t.t);
 function paperOf(t){
- if(/AuD mock Part I/i.test(t.t))return 'Mock · Part I';
+ if(isMock(t))return MOCK;
  const m=t.t.match(/Mock(?: Exam)? (HS|FS)\d\d|(HS|FS)\d\d/i);
  return m?m[0].replace(/^mock/i,'Mock'):t.t.replace(/\s*(timed|full exam).*$/i,'');
 }
@@ -686,7 +688,7 @@ function allTasks(){
 }
 function papers(s){
  const today=todayK(),map=new Map();
- allTasks().filter(t=>t.s===s&&(t.k==='x'||t.k==='xp')).forEach(t=>{
+ allTasks().filter(t=>t.s===s&&(t.k==='x'||t.k==='xp'||isMock(t))).forEach(t=>{
   const p=paperOf(t);let e=map.get(p);
   if(!e){e={p,d:t.d,tasks:[]};map.set(p,e)}
   e.tasks.push(t);if(t.d<e.d)e.d=t.d;
