@@ -145,6 +145,12 @@ const KEY='aud-drill-v1';
 let P={cards:{},best:0,high:0};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.cards)P=s}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+// Link with the Scriptable widget: it hands in its progress (#p=…) and the card it shows (#c=…),
+// and reads the progress back with audState() after you tap Done. Safari and the Home Screen app don't use this.
+const HP=new URLSearchParams(location.hash.slice(1));
+try{const h=HP.get('p');if(h){const s=JSON.parse(h);if(s&&s.cards&&Object.keys(s.cards).length){P=s;save()}}}catch(e){}
+if(location.hash)try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+window.audState=()=>JSON.stringify(P);
 const st=c=>P.cards[c.id]||(P.cards[c.id]={s:0,seen:0,miss:0});
 const mastered=c=>(P.cards[c.id]?.s||0)>=3;
 const math=el=>{if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false})};
@@ -271,6 +277,10 @@ document.addEventListener('keydown',e=>{
 });
 
 drawTopics();header();
+// Opened from the widget on a card: start a flashcard round with that card first
+{const c0=C.find(c=>String(c.id)===HP.get('c'));
+ if(c0){mode='flash';for(const x of $('modes').children)x.setAttribute('aria-pressed',x.dataset.m==='flash');$('modeNote').textContent=notes.flash;
+  start();if(R){R.cards=[c0,...R.cards.filter(c=>c!==c0)].slice(0,R.cards.length);drawScale();show()}}}
 window.mathReady=()=>{math(document.body)};
 }
 </script>
