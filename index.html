@@ -219,7 +219,8 @@ details.more pre{white-space:pre-wrap;font:13.5px/1.5 Inter,sans-serif;margin:6p
 .stat b{display:block;font-family:Nunito,ui-rounded,sans-serif;font-weight:900;font-size:28px;color:var(--ink);line-height:1.05}
 .stat span{font-size:13px;font-weight:600}
 .cgd{display:grid;gap:18px}
-@media(min-width:960px){.cgd{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.cch{grid-column:1/-1;grid-row:1}.cpp{grid-column:1;grid-row:2}.cup{grid-column:1;grid-row:3}.cmi{grid-column:2;grid-row:2/span 2}}
+.cgd>.col{display:grid;gap:18px;align-content:start;min-width:0}
+@media(min-width:960px){.cgd{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.cch{grid-column:1/-1}}
 .chart svg{width:100%;height:auto;display:block}
 .chart .need{color:var(--mute);font-size:14px;margin:-4px 0 10px}
 .chart .need b{color:var(--ink)}
@@ -962,7 +963,7 @@ function renderCourse(s){
  mh+='</div>';
  const avg=RES.length?RES.reduce((a,r)=>a+r.G.raw,0)/RES.length:null;
  const ch='<div class="card chart cch" style="'+cv(s)+'"><h2>Results<small>'+(RES.length?RES.length+' graded · average '+fg(avg):'target '+fg(TARGET[s]))+'</small></h2><p class="need">'+NEED[s]+'</p>'+chartSVG(s,RES)+(RES.length?'':'<p class="empty2">'+(nxP?'Your first grade shows up here after '+esc(nxP.p)+' on '+dayShort(nxP.d)+'. Tap + Score in its correction block.':'Add a score to a done paper to see it here.')+'</p>')+'</div>';
- h+='<div class="cgd">'+ch+pp+mh+uh+'</div>';
+ h+='<div class="cgd">'+ch+'<div class="col">'+pp+uh+'</div><div class="col">'+mh+'</div></div>';
  $('main').innerHTML=h;
 }
 
