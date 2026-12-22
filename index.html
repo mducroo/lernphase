@@ -295,6 +295,122 @@ dialog p{color:var(--mute);font-size:14.5px;margin-top:8px}
 dialog .tok{display:flex;gap:8px;margin-top:14px}
 dialog input{flex:1;min-height:46px;border-radius:14px;border:1.5px solid var(--line);padding:0 12px;min-width:0}
 dialog .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+/* correct mode */
+.ccx{grid-column:1/-1}
+.cxi{color:var(--mute);font-size:15px;margin:-4px 0 14px}
+.cps{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+.cp{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;border:0;border-radius:18px;background:var(--soft);padding:12px 14px;min-height:64px}
+.cp[aria-pressed=true]{background:var(--t);box-shadow:inset 0 0 0 2px var(--m)}
+.cbx{width:26px;height:26px;border-radius:9px;border:2px solid var(--m);background:#fff;display:grid;place-items:center;color:#fff}
+.cbx svg{width:15px;height:15px;opacity:0}
+.cp[aria-pressed=true] .cbx{background:var(--s);border-color:var(--s)}
+.cp[aria-pressed=true] .cbx svg{opacity:1}
+.cpt b{display:block;font-weight:700;line-height:1.25}
+.cpt small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.cpr{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.cpr i{font:900 16px Nunito,ui-rounded,sans-serif;color:var(--k);white-space:nowrap}
+.cp.done .cpt b{opacity:.6}
+.cst{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--mute);white-space:nowrap}
+.cst svg{width:12px;height:12px}
+.cst.ok{color:var(--e-k)}
+.cst.due{background:var(--n-m);color:var(--n-k);border-radius:99px;padding:2px 9px}
+.ccx .acts,.cstage .acts,.cfin .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:18px}
+.cmo{margin-top:12px}
+.b:disabled{opacity:.45;cursor:default}
+.ccx .cgo{background:var(--k)}
+
+.cses{max-width:760px;margin:0 auto}
+.cbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+.cbar>.b{justify-self:start;background:var(--card);box-shadow:var(--sh)}
+.cn{font-size:14px;font-weight:600;color:var(--mute)}
+.ctw{justify-self:end;background:var(--t);color:var(--k);border-radius:99px;padding:6px 14px;font:900 18px Nunito,ui-rounded,sans-serif;font-variant-numeric:tabular-nums}
+.ctw.over{background:var(--n-m);color:var(--n-k)}
+.ctw.off{visibility:hidden}
+.cht{margin:22px 0 14px}
+.cht h1{font-size:clamp(28px,4.6vw,38px);font-weight:900;line-height:1.08}
+.cht p{color:var(--mute);margin-top:6px;font-size:15px}
+.cstp{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.cstp li{font-size:13px;font-weight:700;color:var(--mute);padding-top:9px;border-top:5px solid var(--line);border-radius:3px}
+.cstp li.done{border-color:var(--m);color:var(--k)}
+.cstp li.now{border-color:var(--s);color:var(--ink)}
+.cov{background:var(--n-t);color:var(--n-k);border-radius:16px;padding:11px 16px;font-weight:600;font-size:15px;margin-bottom:14px}
+.cstage{padding:22px}
+.kk{font-size:14px;font-weight:700;color:var(--k)}
+.cstage .kk{margin-bottom:10px}
+.cstage *+.kk{margin-top:24px}
+.tx-b{font-size:16.5px;line-height:1.6;min-width:0;overflow-wrap:break-word}
+.tx-b p+p,.tx-b p+ul,.tx-b ul+p,.tx-b pre+p,.tx-b p+pre,.tx-b svg+p{margin-top:9px}
+.tx-b ul{margin:0;padding-left:20px}
+.tx-b li+li{margin-top:5px}
+.tex.dm{display:block;overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.tx-b .katex{font-size:1.06em}
+.katex .fix{margin:0;padding:0;border:0;border-radius:0;background:none;font-size:inherit}
+.katex .fix b{all:unset}
+.cd-k{background:var(--soft);border-radius:14px;padding:12px 14px;margin:0;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-x:auto;color:var(--ink)}
+.cq{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;padding:14px 0;border-top:1px solid var(--line)}
+.kk+.cq,.cxi+.cq{border-top:0;padding-top:2px}
+.cq.solo{display:block}
+.ref{background:var(--t);color:var(--k);border-radius:99px;font-size:13px;font-weight:800;padding:3px 11px;white-space:nowrap;margin-top:1px}
+.hintb{background:var(--t);color:var(--k);border-radius:16px;padding:11px 15px;font-size:15px;font-weight:600;margin-top:12px}
+.cd-d{border-radius:16px;background:var(--soft);margin-top:12px}
+.cd-d>summary{cursor:pointer;list-style:none;padding:13px 16px;font-weight:700;font-size:15px;min-height:46px;display:flex;align-items:center;gap:9px}
+.cd-d>summary::-webkit-details-marker{display:none}
+.cd-d>summary:before{content:"";width:8px;height:8px;border:solid var(--mute);border-width:0 2.4px 2.4px 0;transform:rotate(-45deg);transition:transform .15s;flex:0 0 auto}
+.cd-d[open]>summary:before{transform:rotate(45deg)}
+.cd-d>.tx-b{padding:0 16px 16px}
+.must{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.must li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start}
+.must li>svg{width:22px;height:22px;padding:4px;border-radius:50%;background:var(--t);color:var(--k);margin-top:2px}
+.lt{background:var(--soft);border-radius:14px;padding:11px 14px;font-size:15px}
+.lt+.lt{margin-top:8px}
+.lt b{font-weight:500;display:block}
+.lt span{display:block;color:var(--k);font-weight:600;margin-top:5px;font-size:14.5px}
+.cd-d .lt{background:#fff}
+.note,.note.tx-b{color:var(--mute);font-size:14.5px;line-height:1.5;margin-top:14px}
+.cfs{display:grid;gap:10px;margin-top:16px}
+.cf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center;background:var(--soft);border-radius:16px;padding:11px 14px}
+.cfi{display:flex;align-items:center;gap:9px}
+.cfi input{width:160px;min-height:44px;border-radius:12px;border:1.5px solid var(--m);background:#fff;padding:0 12px}
+.cfi em{font-style:normal;font-weight:700;white-space:nowrap}
+.cfi em svg{width:20px;height:20px;display:block}
+.cf.ok input{border-color:var(--e-s)}.cf.ok em{color:var(--e-s)}
+.cf.no input{border-color:#D9534A}.cf.no em{color:#A8322A}
+.ct{background:var(--soft);border-radius:16px;padding:13px 15px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;align-items:center}
+.tfb{display:flex;gap:6px}
+.tfb .tgl{min-height:44px;padding:0 16px}
+.tfb .tgl:disabled{cursor:default}
+.ct.ok{box-shadow:inset 0 0 0 2px var(--e-m)}.ct.no{box-shadow:inset 0 0 0 2px #F0B4AE}
+.why{grid-column:1/-1;font-size:15px;color:var(--mute)}
+.why b{color:var(--ink)}
+.cscore{font:900 20px Nunito,ui-rounded,sans-serif;margin-top:18px;color:var(--ink)}
+.cstage .vd{justify-content:flex-start;margin-top:0}
+.vd .b{min-width:120px}
+.cres{display:flex;align-items:center;gap:12px;border-radius:18px;padding:14px 16px;font-size:16.5px}
+.cres.passed{background:var(--e-t);color:var(--e-k)}
+.cres.failed{background:var(--n-t);color:var(--n-k)}
+.cres svg{width:22px;height:22px}.cres i{font-style:normal;font-size:20px;font-weight:800}
+.rule{background:var(--t);border-radius:18px;padding:16px 18px;color:var(--ink)}
+.t23{display:block;width:100%;height:auto;margin:14px 0 4px}
+.t23 path{stroke:#B9B2C2;stroke-width:1.6}
+.t23 rect{stroke-width:1.8}
+.t23 .in{fill:var(--t);stroke:var(--s)}
+.t23 .lf{fill:#fff;stroke:#B9B2C2}
+.t23 text{font:700 15px Inter,sans-serif;text-anchor:middle;fill:var(--ink)}
+.cr{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.cr li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:center;background:var(--soft);border-radius:16px;padding:11px 14px}
+.cr .st{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--n-m);color:var(--n-k);font-weight:800}
+.cr .st svg{width:16px;height:16px}
+.cr li:not(.passed):not(.failed) .st{background:var(--line);color:var(--mute)}
+.cr .passed .st{background:var(--e-s);color:#fff}
+.cr b{display:block}
+.cr div span{color:var(--mute);font-size:14px}
+.cfin{padding:22px}
+.cdue{margin-top:14px}
+.cdu{display:block;width:100%;text-align:left;border:0;border-radius:16px;background:var(--t);color:var(--k);padding:12px 14px;min-height:48px}
+.cdu+.cdu{margin-top:8px}
+.cdu b{display:block;color:var(--ink)}
+.cdu span{font-size:14px;font-weight:600}
+@media(max-width:560px){.cstage,.cfin{padding:18px 16px}.cf,.ct{grid-template-columns:minmax(0,1fr)}.cfi input{flex:1;width:auto;min-width:0}.cstage .acts .b{flex:1}.cq{grid-template-columns:minmax(0,1fr);gap:8px}.ref{justify-self:start}}
 #toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:calc(92px + env(safe-area-inset-bottom));background:var(--ink);color:#fff;border-radius:16px;padding:11px 16px;font-size:14.5px;font-weight:600;opacity:0;pointer-events:none;transition:all .25s;z-index:40;max-width:calc(100% - 32px)}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
@@ -316,6 +432,7 @@ dialog .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;flex-
     <button class="b" id="shx" type="button">Close</button>
   </div>
 </dialog>
+<script src="twins.js?v=1"></script>
 <script>
 {
 const SUB={d:['DM','var(--dm)'],e:['EProg','var(--ep)'],a:['AuD','var(--au)'],l:['LinAlg','var(--la)'],'':['','var(--nil)']};
@@ -506,10 +623,10 @@ function exDur(list,s){
 }
 const R=(a,b,kind,o)=>Object.assign({a,b,kind},o||{});
 const CORR={
- d:['Grade it, send me the proofs','Every lost point → mistake log: what you wrote, what was right, why','Fix the cheatsheet: add what was missing','Score → tracker'],
- l:['Grade it, send me the proofs','Every lost point → mistake log','Fix the cheatsheet: add the pattern, fix what misled you','Score → tracker'],
- a:['Grade it','Every lost point → mistake log, DP slips separately','Algorithms you blanked on → new Anki cards','Score /60 → tracker'],
- e:['Grade it, or send it to me','Every lost point → mistake log, invariants + inheritance separately','Template v2: add the step that would have caught each bug','Score → tracker']
+ d:['Send Claude photos → graded, logged, score in','Correct mode: pick 3 or 4 patterns, not everything','For each: redo on a blank page → compare → twin','One line per pattern on the cheatsheet'],
+ l:['Send Claude photos → graded, logged, score in','Correct mode: pick 3 or 4 patterns, not everything','For each: redo on a blank page → compare → twin','One line per pattern on the cheatsheet'],
+ a:['Send Claude photos → graded, logged, score in','Correct mode: pick 3 or 4 patterns, not everything','For each: redo on a blank page → compare → twin','Blanked on an algorithm? New Anki card'],
+ e:['Send Claude photos or code → graded, logged, score in','Correct mode: pick 3 or 4 patterns, not everything','For each: redo from scratch → compare → twin','Template v2: the step that would have caught it']
 };
 const RULE={d:'3 h timer · handwritten cheatsheet only',a:'2 h timer · no aids · DP: meaning → recurrence → base cases',e:'2 h programming + 40 min written · no aids · template v2',l:'3 h timer · your cheatsheet · no calculator'};
 const FILE=(s,t)=>{const p=(t.match(/(Mock Exam HS24|(HS|FS)\d\d)/)||[])[0]||'';return s==='d'?'DMexams → '+p+'.pdf':s==='a'?'AuDexams → '+p+'.pdf · theory T1–T4':s==='l'?'LinAlgexams → '+p+'.pdf':'Eprogexams → '+p+' programming + written'};
@@ -663,8 +780,9 @@ const slist=()=>ST.get('slist',[]);
 function parseKV(d){const o={};String(d||'').split('\n').forEach(l=>{const m=l.match(/^([A-Za-z ]+):\s*(.*)$/);if(m)o[m[1].trim().toLowerCase()]=m[2].trim()});return o}
 const labS=x=>{const l=(x.labels||[]).find(z=>SKEY[z]);return l?SKEY[l]:''};
 const one=s=>String(s||'').replace(/\s*\n+\s*/g,' ').trim();
-function mFromApi(x){const kv=parseKV(x.description);return{id:String(x.id),s:labS(x),what:String(x.content||'').replace(/^\*\s*/,''),topic:kv.topic||'',paper:kv.paper||'',fix:kv['next time']||'',logged:kv.logged||'',cheat:kv['on cheatsheet']==='yes',redone:kv.redone==='yes'}}
-const mDesc=m=>'Topic: '+one(m.topic)+'\nPaper: '+one(m.paper)+'\nNext time: '+one(m.fix)+'\nLogged: '+m.logged+'\nOn cheatsheet: '+(m.cheat?'yes':'no')+'\nRedone: '+(m.redone?'yes':'no');
+function mFromApi(x){const kv=parseKV(x.description);return{id:String(x.id),s:labS(x),what:String(x.content||'').replace(/^\*\s*/,''),topic:kv.topic||'',paper:kv.paper||'',fix:kv['next time']||'',logged:kv.logged||'',cheat:kv['on cheatsheet']==='yes',redone:kv.redone==='yes',twin:twParse(kv.twin)}}
+function twParse(v){const x=String(v||'').match(/^(passed|failed) · (\d+)(?: · (\d{4}-\d\d-\d\d))?$/);return x?{st:x[1],n:+x[2],back:x[3]||''}:null}
+const mDesc=m=>'Topic: '+one(m.topic)+'\nPaper: '+one(m.paper)+'\nNext time: '+one(m.fix)+'\nLogged: '+m.logged+'\nOn cheatsheet: '+(m.cheat?'yes':'no')+'\nRedone: '+(m.redone?'yes':'no')+(m.twin?'\nTwin: '+m.twin.st+' · '+m.twin.n+(m.twin.back?' · '+m.twin.back:''):'');
 function sFromApi(x){const kv=parseKV(x.description);return{id:String(x.id),s:labS(x),paper:kv.paper||'',score:kv.score||'',logged:kv.logged||''}}
 const sDesc=r=>{const G=gradeOf(r.s,r.score);return 'Paper: '+one(r.paper)+'\nScore: '+one(r.score)+'\nGrade: '+(G?fg(G.g):'')+'\nLogged: '+r.logged};
 const sTitle=(s,paper,score)=>{const G=gradeOf(s,score);return '* '+LABEL[s]+' '+one(paper)+' · '+one(score)+(G?' → '+fg(G.g):'')};
@@ -806,7 +924,7 @@ function heroHTML(B,isToday){
  let act='';
  if(r.kind==='exam'){const E=examLines(r);if(E.x&&E.x.id&&!E.parts.length)act='<button class="b ghost" data-act="tick" data-id="'+esc(E.x.id)+'" aria-pressed="'+!!E.x.done+'">'+(E.x.done?CK+'Done':'Mark done')+'</button>'}
  else if(r.kind==='task'&&r.list.length===1){const t=r.list[0];act='<button class="b ghost" data-act="tick" data-id="'+esc(t.id)+'" aria-pressed="'+!!t.done+'">'+(t.done?CK+'Done':'Mark done')+'</button>'}
- else if(r.kind==='corr'){const p=corrPaper(B,r);act='<span style="display:flex;gap:8px;flex-wrap:wrap">'+(p?scoreBox(r.s,p,'hero'):'')+'<button class="b ghost" data-act="mopen" data-s="'+r.s+'" data-p="'+esc(p)+'">+ Mistake</button></span>'}
+ else if(r.kind==='corr'){const p=corrPaper(B,r);act='<span style="display:flex;gap:8px;flex-wrap:wrap">'+(p?scoreBox(r.s,p,'hero'):'')+'<button class="b ghost" data-act="copen" data-s="'+r.s+'">Correct mode</button><button class="b ghost" data-act="mopen" data-s="'+r.s+'" data-p="'+esc(p)+'">+ Mistake</button></span>'}
  h+='<div class="hfoot">'+act+(nx?'<span class="nx">Next · <b>'+(nx.b!=null||nx.kind!=='stop'?hm(nx.a)+' ':'')+esc(label(nx))+'</b></span>':'')+'</div></div>';
  return h;
 }
@@ -829,7 +947,7 @@ function rowHTML(B,r,i,cur,isToday){
   c+='</div>';
  }else if(r.kind==='corr'){
   const p=corrPaper(B,r);
-  c='<div class="rc corr"><h3>Correct '+LABEL[r.s]+(p?' · '+esc(p):'')+' · 2 h'+tag+'</h3><ol>'+CORR[r.s].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol><div class="xr">'+(p?scoreBox(r.s,p):'')+'<button class="b sm soft" data-act="mopen" data-s="'+r.s+'" data-p="'+esc(p)+'">+ Mistake</button></div></div>';
+  c='<div class="rc corr"><h3>Correct '+LABEL[r.s]+(p?' · '+esc(p):'')+' · 2 h'+tag+'</h3><ol>'+CORR[r.s].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol><div class="xr">'+(p?scoreBox(r.s,p):'')+'<button class="b sm tint" data-act="copen" data-s="'+r.s+'">Correct mode</button><button class="b sm soft" data-act="mopen" data-s="'+r.s+'" data-p="'+esc(p)+'">+ Mistake</button></div></div>';
  }else if(r.kind==='task'){
   if(r.empty)c='<div class="rc"><div class="it"><div class="tx"><h3>Catch-up'+tag+'</h3><p>Finish whatever slipped this week. Nothing slipped → stop early.</p></div></div></div>';
   else c='<div class="rc">'+r.list.map((t,j)=>{
@@ -857,7 +975,7 @@ function renderToday(){
  const sl=$('strip')?$('strip').scrollLeft:null;
  $('main').innerHTML='<header class="vh"><div><h1>'+esc(dayLong(k))+'</h1><div class="chips">'+chips+'</div></div><div class="right">'+(isToday?'':'<button class="pill btn" data-act="today">Today</button>')+pill()+'</div></header>'
   +'<div class="strip" id="strip">'+stripHTML()+'</div>'
-  +'<div class="tg"><div class="l">'+heroHTML(B,isToday)+miniCD()+(infos?'<div class="infos">'+infos+'</div>':'')+'</div><div class="r">'+tl+'</div></div>';
+  +'<div class="tg"><div class="l">'+heroHTML(B,isToday)+(isToday&&I.type!=='break'?dueCard():'')+miniCD()+(infos?'<div class="infos">'+infos+'</div>':'')+'</div><div class="r">'+tl+'</div></div>';
  const st=$('strip');
  if(sl!=null&&!renderToday.center)st.scrollLeft=sl;
  else{const sel=st.querySelector('.sel');if(sel)st.scrollLeft=sel.offsetLeft-st.clientWidth/2+sel.offsetWidth/2}
@@ -965,15 +1083,243 @@ function renderCourse(s){
  mh+='</div>';
  const avg=RES.length?RES.reduce((a,r)=>a+r.G.raw,0)/RES.length:null;
  const ch='<div class="card chart cch" style="'+cv(s)+'"><h2>Results<small>'+(RES.length?RES.length+' graded · average '+fg(avg):'target '+fg(TARGET[s]))+'</small></h2><p class="need">'+NEED[s]+'</p>'+chartSVG(s,RES)+(RES.length?'':'<p class="empty2">'+(nxP?'Your first grade shows up here after '+esc(nxP.p)+' on '+dayShort(nxP.d)+'. Tap + Score in its correction block.':'Add a score to a done paper to see it here.')+'</p>')+'</div>';
- h+='<div class="cgd">'+ch+'<div class="col">'+pp+uh+'</div><div class="col">'+mh+'</div></div>';
+ h+='<div class="cgd">'+corrCard(s)+ch+'<div class="col">'+pp+uh+'</div><div class="col">'+mh+'</div></div>';
  $('main').innerHTML=h;
 }
+
+/* ---------- Correct mode ---------- */
+// ui.corr = {s, q:[pattern ids], i, step, t0, el, res:{}, vals:{}, open:{}, rev}. Twins live in twins.js.
+ui.corr=ST.get('corr',null);ui.corrOpen=false;ui.csel={};
+const STEPS=['Redo','Compare','Twin','Keep'];
+const ptsOf=m=>{const x=String(m.what).match(/\([−-](\d+(?:[.,]\d+)?)\)\s*$/);return x?parseFloat(x[1].replace(',','.')):0};
+const refOf=m=>{const x=String(m.what).match(/^((?:[A-Z]\d+[a-z]?|\d[a-z]?)(?:\.\d+)?(?: #\d+)?)(?=[:,])/);return x?x[1]:''};
+const localTw=()=>ST.get('twin',{});
+function mkPattern(p,ms){
+ const today=todayK(),tw=ms.length?(ms.map(m=>m.twin).find(Boolean)||null):(localTw()[p.id]||null);
+ const done=ms.length?ms.every(m=>m.redone):!!tw&&tw.st==='passed',failed=!done&&!!tw&&tw.st==='failed';
+ return {...p,ms,tw,done,failed,due:failed&&tw.back<=today,n:tw?tw.n:0,pts:ms.reduce((a,m)=>a+ptsOf(m),0),blank:ms.length>0&&ms.every(m=>/left blank/i.test(m.what)),refs:[...new Set(ms.map(refOf).filter(Boolean))]};
+}
+function patterns(s){
+ const M=getM().filter(m=>m.s===s),by=new Map(M.map(m=>[m.id,m])),used=new Set(),out=[];
+ (window.LP_TWINS||[]).forEach(p=>{
+  if(p.s!==s)return;
+  const ms=p.ids.map(id=>by.get(id)).filter(Boolean);
+  if(live&&!ms.length)return;
+  ms.forEach(m=>used.add(m.id));out.push(mkPattern(p,ms));
+ });
+ const G=new Map();
+ M.filter(m=>!used.has(m.id)).forEach(m=>{const k=m.topic||'Other';if(!G.has(k))G.set(k,[]);G.get(k).push(m)});
+ G.forEach((ms,k)=>out.push(mkPattern({id:'g|'+s+'|'+k,s,t:k,paper:[...new Set(ms.map(m=>m.paper).filter(Boolean))].join(', '),rule:'',twins:[],generic:true},ms)));
+ const rank=p=>p.done?3:p.due?0:p.failed?2:1;
+ return out.map((p,i)=>({p,i})).sort((x,y)=>rank(x.p)-rank(y.p)||y.p.pts-x.p.pts||y.p.ms.length-x.p.ms.length||x.i-y.i).map(x=>x.p);
+}
+const pMin=p=>(p.redo?p.min||10:10)+(p.twins.length?p.twins[p.n%p.twins.length].min||10:0)+4;
+function nextBack(s){
+ const ex=XINFO[s][0];
+ for(let k=addD(todayK(),1);k<ex;k=addD(k,1))if(info(k).type==='light')return k;
+ const t=addD(todayK(),2);return t<ex?t:addD(todayK(),1);
+}
+// what's preselected until she taps something: due ones first, then the most points, up to 3 that fit into 90 min
+function selOf(s,P){
+ if(ui.csel[s])return ui.csel[s];
+ const S=new Set();let t=0;
+ P.filter(p=>!p.done&&(p.due||!p.failed)).forEach(p=>{const m=pMin(p);if(S.size<3&&(!S.size||t+m<=90)){S.add(p.id);t+=m}});
+ return S;
+}
+
+/* text → html: $maths$, **bold**, "| code", "- list", "^tree json" */
+function tx(src){
+ const math=[];
+ const s=String(src||'').replace(/\$\$([\s\S]+?)\$\$|\$([^$]+)\$/g,(m,a,b)=>{math.push([a||b,a!=null]);return '\u0001'+(math.length-1)+'\u0002'});
+ const inl=t=>esc(t).replace(/\*\*([^*]+?)\*\*/g,'<b>$1</b>').replace(/\u0001(\d+)\u0002/g,(m,i)=>'<span class="tex'+(math[i][1]?' dm':'')+'">'+esc(math[i][0].trim())+'</span>');
+ let h='',code=[],list=[];
+ const flush=()=>{if(code.length){h+='<pre class="cd-k">'+esc(code.join('\n'))+'</pre>';code=[]}if(list.length){h+='<ul>'+list.map(x=>'<li>'+x+'</li>').join('')+'</ul>';list=[]}};
+ s.split('\n').forEach(l=>{
+  if(l.startsWith('| ')){if(list.length)flush();code.push(l.slice(2));return}
+  if(l.startsWith('- ')){if(code.length)flush();list.push(inl(l.slice(2)));return}
+  flush();
+  if(l.startsWith('^tree ')){try{h+=treeSVG(JSON.parse(l.slice(6)))}catch(e){}return}
+  if(l.trim())h+='<p>'+inl(l)+'</p>';
+ });
+ flush();return h;
+}
+function treeSVG(root){
+ const leafW=46,gap=12,lh=62,nodes=[],edges=[];let x=0,maxD=0;
+ const walk=(n,d)=>{
+  maxD=Math.max(maxD,d);
+  if(!Array.isArray(n)){const c=x+leafW/2;x+=leafW+gap;nodes.push([c,d,n,1]);return c}
+  const cs=n[1].map(c=>walk(c,d+1)),c=(cs[0]+cs[cs.length-1])/2;
+  cs.forEach(k=>edges.push([c,d,k]));nodes.push([c,d,n[0],0]);x+=0;return c;
+ };
+ walk(root,0);
+ const W=x-gap,H=maxD*lh+36,Y=d=>18+d*lh;
+ return '<svg class="t23" viewBox="0 0 '+W+' '+H+'" style="max-width:'+Math.round(W*1.05)+'px" role="img" aria-label="2-3 tree">'
+  +edges.map(e=>'<path d="M'+e[0]+' '+(Y(e[1])+16)+'L'+e[2]+' '+(Y(e[1]+1)-16)+'"/>').join('')
+  +nodes.map(n=>{const w=n[3]?36:Math.max(40,String(n[2]).length*9+18);return '<rect class="'+(n[3]?'lf':'in')+'" x="'+(n[0]-w/2)+'" y="'+(Y(n[1])-16)+'" width="'+w+'" height="32" rx="'+(n[3]?9:16)+'"/><text x="'+n[0]+'" y="'+(Y(n[1])+5)+'">'+esc(n[2])+'</text>'}).join('')+'</svg>';
+}
+function maths(){
+ const els=document.querySelectorAll('.tex:not([data-k])');if(!els.length)return;
+ if(!window.katex){
+  if(!maths.on){maths.on=true;
+   const c=document.createElement('link');c.rel='stylesheet';c.href='katex/katex.min.css';document.head.appendChild(c);
+   const j=document.createElement('script');j.src='katex/katex.min.js';j.onload=maths;j.onerror=()=>{maths.on=false};document.head.appendChild(j)}
+  return;
+ }
+ els.forEach(e=>{const t=e.textContent;try{window.katex.render(t,e,{displayMode:e.classList.contains('dm'),throwOnError:false});e.dataset.k=1}catch(x){}});
+}
+
+/* answers the page can check itself */
+const nrm=v=>String(v||'').toLowerCase().replace(/[−–]/g,'-').replace(/[(){}\[\];,]/g,' ').replace(/\s+/g,' ').trim();
+function fieldOk(f,v){
+ const x=nrm(v);if(!x)return false;
+ if(f[1]==='num')return f[2].some(a=>/^-?\d+(\.\d+)?$/.test(x)&&parseFloat(x)===parseFloat(a));
+ if(f[1]==='set'){const k=t=>[...new Set(nrm(t).split(' '))].sort().join(' ');return f[2].some(a=>k(a)===k(x))}
+ return f[2].some(a=>{const y=nrm(a);return y.includes(' ')?y===x:y===x.replace(/ /g,'')});
+}
+function twinResult(T,C){
+ let n=0,r=0;
+ (T.fields||[]).forEach((f,i)=>{n++;if(fieldOk(f,C.vals['f'+i]))r++});
+ (T.tf||[]).forEach((c,i)=>{n++;if(C.vals['t'+i]===String(c[1]))r++});
+ return {n,r};
+}
+
+/* course page card */
+function chipOf(p){
+ if(p.done)return '<span class="cst ok">'+CK+'Redone</span>';
+ if(p.due)return '<span class="cst due">Back today</span>';
+ if(p.failed)return '<span class="cst">Back '+esc(dayShort(p.tw.back))+'</span>';
+ if(!p.twins.length)return '<span class="cst">No twin yet</span>';
+ return p.blank?'<span class="cst">Was blank</span>':'';
+}
+function corrCard(s){
+ const P=patterns(s),C=ui.corr;
+ let h='<div class="card ccx" style="'+cv(s)+'" id="corr"><h2>Correct mode<small>'+(P.length?P.filter(p=>p.done).length+' of '+P.length+' patterns redone':'')+'</small></h2>';
+ if(C&&C.s===s){
+  const cur=P.find(p=>p.id===C.q[C.i]);
+  return h+'<p class="cxi">You\'re in the middle of a session: pattern '+(C.i+1)+' of '+C.q.length+(cur?', '+esc(cur.t):'')+'.</p><div class="acts"><button class="b" data-act="cresume">Resume</button><button class="b soft" data-act="cquit">End session</button></div></div>';
+ }
+ if(!P.length)return h+'<p class="empty">Nothing to correct yet. After an exam, send Claude your photos. The graded mistakes show up here, grouped by pattern.</p></div>';
+ const sel=selOf(s,P);[...sel].forEach(id=>{if(!P.some(p=>p.id===id))sel.delete(id)});
+ const chosen=P.filter(p=>sel.has(p.id)),mins=chosen.reduce((a,p)=>a+pMin(p),0);
+ h+='<p class="cxi">Pick 3 or 4. For each one: redo it on a blank page, compare, then solve a new task with the same trick.'+(live||s==='e'?'':' Connect Todoist to see your own mistakes and points here.')+'</p><div class="cps">';
+ const all=ui.cmore===s,open=P.filter(p=>!p.done),show=all?P:open.slice(0,8);
+ h+=show.map(p=>'<button class="cp'+(p.done?' done':'')+'" data-act="csel" data-s="'+s+'" data-id="'+esc(p.id)+'" aria-pressed="'+sel.has(p.id)+'"><span class="cbx">'+CK+'</span><span class="cpt"><b>'+esc(p.t)+'</b><small>'+esc([p.paper,p.refs.join(', ')].filter(Boolean).join(' · ')||p.ms.length+' mistakes')+'</small></span><span class="cpr">'+(p.pts?'<i>−'+String(p.pts).replace('.',',')+' P</i>':p.ms.length>1?'<i>'+p.ms.length+'×</i>':'')+chipOf(p)+'</span></button>').join('')+'</div>';
+ if(P.length>show.length||all)h+='<button class="b sm soft cmo" data-act="cmore" data-s="'+s+'">'+(all?'Show fewer':'Show all '+P.length)+'</button>';
+ h+='<div class="acts"><button class="b cgo" data-act="cstart" data-s="'+s+'"'+(chosen.length?'':' disabled')+'>'+(chosen.length?'Start · '+chosen.length+' pattern'+(chosen.length>1?'s':'')+' · ~'+mins+' min':'Pick at least one')+'</button></div>';
+ return h+'</div>';
+}
+
+/* session */
+const saveC=()=>{ui.corr?ST.set('corr',ui.corr):ST.del('corr')};
+const curP=()=>{const C=ui.corr;return C?patterns(C.s).find(p=>p.id===C.q[C.i]):null};
+function stepLimit(p,C){return C.step===0?(p.redo?p.min||10:10):C.step===2&&p.twins.length&&!C.rev?p.twins[C.tw%p.twins.length].min||10:0}
+function toStep(n){const C=ui.corr;C.step=n;C.t0=Date.now();C.vals={};C.open={};C.rev=false;saveC();render();window.scrollTo({top:0})}
+function clock(){
+ const C=ui.corr,e=$('ctm');if(!C||!e||!ui.corrOpen)return;
+ const p=curP();if(!p)return;
+ const lim=stepLimit(p,C),left=lim*60-Math.floor((Date.now()-C.t0)/1000),a=Math.abs(left);
+ e.textContent=(left<0?'+':'')+Math.floor(a/60)+':'+pad(a%60);
+ e.parentNode.classList.toggle('over',left<0);
+ $('cov').hidden=left>=0;
+ if(++clock.n%5===0){C.el=Date.now()-C.t0;saveC()}
+}
+clock.n=0;setInterval(clock,1000);
+const det=(k,sum,body)=>'<details class="cd-d" data-k="'+k+'"'+(ui.corr.open[k]?' open':'')+'><summary>'+sum+'</summary><div class="tx-b">'+body+'</div></details>';
+const mustHTML=L=>'<ul class="must">'+L.map(x=>'<li>'+CK+'<div class="tx-b">'+tx(x)+'</div></li>').join('')+'</ul>';
+const lastTime=p=>p.ms.map(m=>'<div class="lt"><b>'+esc(m.what)+'</b>'+(m.fix?'<span>'+esc(m.fix)+'</span>':'')+'</div>').join('');
+function renderCorr(){
+ const C=ui.corr,p=curP(),s=C.s;
+ if(!p){
+  if(C.i<C.q.length){C.i++;C.step=0;saveC();return renderCorr()}
+  const P=patterns(s),R=C.q.map(id=>[P.find(x=>x.id===id),C.res[id]]).filter(x=>x[0]);
+  $('main').innerHTML='<div class="cses" style="'+cv(s)+'"><div class="card cfin"><h2>Session done</h2><ul class="cr">'+R.map(([x,r])=>'<li class="'+(r||'')+'"><span class="st">'+(r==='passed'?CK:r==='failed'?'↻':'–')+'</span><div><b>'+esc(x.t)+'</b><span>'+(r==='passed'?'Redone, ticked off in the log':r==='failed'?'Back on '+esc(dayShort(x.tw&&x.tw.back||nextBack(s)))+(x.twins.length>1?' with the other twin':''):'Skipped')+'</span></div></li>').join('')+'</ul><p class="cxi">'+(P.some(x=>!x.done&&!C.q.includes(x.id))?'The rest stays in the log for a light day. You don\'t have to do it today.':'')+'</p><div class="acts"><button class="b" data-act="cquit">Back to '+LABEL[s]+'</button></div></div></div>';
+  return;
+ }
+ const T=p.twins.length?p.twins[C.tw%p.twins.length]:null,lim=stepLimit(p,C);
+ let h='<div class="cses" style="'+cv(s)+'"><div class="cbar"><button class="b sm soft" data-act="cpause">‹ Pause</button><span class="cn">Pattern '+(C.i+1)+' of '+C.q.length+'</span>'+(lim?'<span class="ctw"><span id="ctm">'+lim+':00</span></span>':'<span class="ctw off"></span>')+'</div>';
+ h+='<header class="cht"><h1>'+esc(p.t)+'</h1><p>'+esc([LABEL[s],p.paper,p.refs.join(', '),p.pts?'−'+String(p.pts).replace('.',',')+' P':''].filter(Boolean).join(' · '))+'</p></header>';
+ h+='<ol class="cstp">'+STEPS.map((x,i)=>'<li class="'+(i<C.step?'done':i===C.step?'now':'')+'"'+(i===C.step?' aria-current="step"':'')+'>'+x+'</li>').join('')+'</ol>';
+ h+='<p class="cov" id="cov" hidden>Time\'s up. '+(C.step===0?'Go and compare, even if it isn\'t finished.':'Stop here and check it.')+'</p><div class="card cstage">';
+ if(C.step===0){
+  h+='<div class="kk">Blank page, no notes</div>';
+  if(p.redo)h+=p.redo.map(r=>'<div class="cq"><span class="ref">'+esc(r[0])+'</span><div class="tx-b">'+tx(r[1])+'</div></div>').join('');
+  else h+='<p class="cxi">Take the paper and redo '+(p.ms.length>1?'these':'this one')+' from scratch:</p>'+p.ms.map(m=>'<div class="cq"><span class="ref">'+esc([m.paper,refOf(m)].filter(Boolean).join(' · ')||'Log')+'</span><div class="tx-b"><p>'+esc(m.topic||'')+'</p></div></div>').join('');
+  if(p.blank)h+='<p class="hintb">You left this blank in the exam. The first two lines are already a win, so start there.</p>';
+  if(p.start)h+=det('start','Stuck? Show the first line',tx(p.start));
+  if(p.ms.length)h+=det('last','What went wrong last time (has answers)',lastTime(p));
+  h+='<div class="acts"><button class="b soft" data-act="cskip">Skip</button><button class="b" data-act="cstep" data-n="1">Written down, compare</button></div>';
+ }else if(C.step===1){
+  if(p.must)h+='<div class="kk">This has to be on your page</div>'+mustHTML(p.must);
+  if(p.ms.length)h+='<div class="kk">Last time</div>'+lastTime(p);
+  if(p.sol)h+=det('sol','Full solution',tx(p.sol));
+  if(p.note)h+='<div class="note tx-b">'+tx(p.note)+'</div>';
+  if(!p.sol)h+='<p class="note">No solution stored for this one. Send Claude a photo of your redo to get it graded.</p>';
+  h+='<div class="acts"><button class="b soft" data-act="cstep" data-n="0">Back to the redo</button><button class="b" data-act="cstep" data-n="2">'+(T?'On to the twin':'Next')+'</button></div>';
+ }else if(C.step===2){
+  if(T){
+   const seen=p.n>=p.twins.length;
+   h+='<div class="kk">'+esc(T.src)+' · same trick, no notes</div>'+(seen?'<p class="hintb">You\'ve had both twins once. Ask Claude for a fresh one if you remember this too well.</p>':'')+'<div class="cq solo"><div class="tx-b">'+tx(T.q)+'</div></div>';
+   if(T.fields)h+='<div class="cfs">'+T.fields.map((f,i)=>{const v=C.vals['f'+i]||'',ok=C.rev&&fieldOk(f,v);return '<label class="cf'+(C.rev?ok?' ok':' no':'')+'"><span class="tx-b">'+tx(f[0])+'</span><span class="cfi"><input data-cv="f'+i+'" value="'+esc(v)+'" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"'+(C.rev?' readonly':'')+(f[1]==='num'?' inputmode="decimal"':' placeholder="'+(f[1]==='set'?'separate with spaces':'')+'"')+'>'+(C.rev?'<em>'+(ok?CK:'→ '+esc(f[2][0].replace(/ /g,f[1]==='set'||/^\d/.test(f[2][0])?', ':' ')))+'</em>':'')+'</span></label>'}).join('')+'</div>';
+   if(T.tf)h+='<div class="cfs">'+T.tf.map((c,i)=>{const v=C.vals['t'+i],ok=v===String(c[1]);return '<div class="ct'+(C.rev?ok?' ok':' no':'')+'"><div class="tx-b">'+tx(c[0])+'</div><div class="tfb">'+[['true','True'],['false','False']].map(b=>'<button class="tgl" data-act="ctf" data-i="'+i+'" data-v="'+b[0]+'" aria-pressed="'+(v===b[0])+'"'+(C.rev?' disabled':'')+'>'+b[1]+'</button>').join('')+'</div>'+(C.rev?'<div class="why tx-b">'+tx('**'+(c[1]?'True.':'False.')+'** '+c[2])+'</div>':'')+'</div>'}).join('')+'</div>';
+   if(!C.rev)h+='<div class="acts"><button class="b" data-act="crev">'+(T.must?'Written down, check it':'Check')+'</button></div>';
+   else{
+    const q=twinResult(T,C);
+    if(q.n)h+='<p class="cscore">'+q.r+' of '+q.n+' right</p>';
+    if(T.must)h+='<div class="kk">This has to be on your page</div>'+mustHTML(T.must);
+    if(T.sol)h+=det('tsol',T.must?'Full solution':'Why',tx(T.sol));
+    if(T.must)h+='<p class="note">Not sure if your proof would get the points? Send Claude a photo.</p>';
+    const bad=q.r<q.n;
+    h+='<div class="kk">Did it work without notes?</div><div class="acts vd"><button class="b'+(bad?'':' soft')+'" data-act="cres" data-r="failed">Not yet</button><button class="b'+(bad?' soft':'')+'" data-act="cres" data-r="passed">'+(bad?'Yes, only a slip':'Yes')+'</button></div>';
+   }
+  }else h+='<div class="kk">No twin for this one yet</div><p class="cxi">Copy the request and paste it into the chat. Claude writes a new task with the same trick, and it shows up here.</p><div class="acts"><button class="b soft" data-act="ccopy">Copy request</button></div><div class="kk">Did the redo work without notes?</div><div class="acts vd"><button class="b soft" data-act="cres" data-r="failed">Not yet</button><button class="b soft" data-act="cres" data-r="passed">Yes</button></div>';
+ }else{
+  const r=C.res[p.id],where=CHEAT[s]?'cheatsheet':s==='a'?'head, there are no aids in AuD':'EProg template';
+  h+='<div class="cres '+r+'">'+(r==='passed'?CK+'<b>Ticked off as redone</b>':'<i>↻</i><b>Back on '+esc(dayShort(p.tw&&p.tw.back||nextBack(s)))+(p.twins.length>1?' with the other twin':'')+'</b>')+'</div>';
+  h+='<div class="kk">'+(CHEAT[s]?'One line for the cheatsheet':s==='a'?'One line to know by heart':'One line for the EProg template')+'</div><div class="rule tx-b">'+(p.rule?tx(p.rule):p.ms.map(m=>m.fix?'<p>'+esc(m.fix)+'</p>':'').join('')||'<p>Write down the rule that would have caught it.</p>')+'</div>';
+  if(CHEAT[s]&&p.ms.length){const on=p.ms.every(m=>m.cheat);h+='<div class="mtg"><button class="tgl" data-act="ccheat" aria-pressed="'+on+'">'+CK+'On my cheatsheet</button></div>'}
+  else if(s==='a')h+='<p class="note">Blanked on the algorithm itself? Make an Anki card for it.</p>';
+  h+='<div class="acts"><button class="b" data-act="cnext">'+(C.i+1<C.q.length?'Next pattern':'Finish')+'</button></div>';
+ }
+ $('main').innerHTML=h+'</div></div>';
+ maths();clock();
+}
+function dueCard(){
+ const D=COURSES.map(s=>[s,patterns(s).filter(p=>p.due)]).filter(x=>x[1].length);
+ return D.length?'<div class="card cdue"><h2>Back for another try</h2>'+D.map(([s,L])=>'<button class="cdu" style="'+cv(s)+'" data-act="copen" data-s="'+s+'" data-due="1"><b>'+LABEL[s]+'</b><span>'+esc(L.map(p=>p.t).join(' · '))+'</span></button>').join('')+'</div>':'';
+}
+function setResult(p,r){
+ const C=ui.corr,tw={st:r,n:p.n+1,back:r==='failed'?nextBack(C.s):''};
+ C.res[p.id]=r;
+ if(p.ms.length)p.ms.forEach(m=>patchMistake(m.id,{twin:tw,redone:r==='passed'}));
+ else{const L=localTw();L[p.id]=tw;ST.set('twin',L)}
+ toStep(3);
+}
+function corrAct(a,b){
+ const C=ui.corr;
+ if(a==='csel'){const S=ui.csel[b.dataset.s]=selOf(b.dataset.s,patterns(b.dataset.s)),id=b.dataset.id;if(S.has(id))S.delete(id);else{if(S.size>=4)toast('4 is plenty for one session');else S.add(id)}render()}
+ else if(a==='cmore'){ui.cmore=ui.cmore===b.dataset.s?null:b.dataset.s;render()}
+ else if(a==='copen'){const s=b.dataset.s;if(b.dataset.due)ui.csel[s]=new Set(patterns(s).filter(p=>p.due).slice(0,4).map(p=>p.id));go(s);const e=$('corr');if(e)e.scrollIntoView({block:'start'})}
+ else if(a==='cstart'){const s=b.dataset.s,P=patterns(s),S=selOf(s,P),q=P.filter(p=>S.has(p.id));if(!q.length)return;ui.corr={s,q:q.map(p=>p.id),i:0,res:{},tw:q[0].n};ui.corrOpen=true;toStep(0)}
+ else if(a==='cresume'){C.t0=Date.now()-(C.el||0);ui.corrOpen=true;saveC();render();window.scrollTo({top:0})}
+ else if(a==='cpause'){C.el=Date.now()-C.t0;ui.corrOpen=false;saveC();render();window.scrollTo({top:0})}
+ else if(a==='cquit'){const s=C&&C.s;ui.corr=null;ui.corrOpen=false;if(s)delete ui.csel[s];saveC();render();window.scrollTo({top:0})}
+ else if(!C)return;
+ else if(a==='cstep')toStep(+b.dataset.n);
+ else if(a==='crev'){C.rev=true;C.open.tsol=false;saveC();render()}
+ else if(a==='ctf'){C.vals['t'+b.dataset.i]=b.dataset.v;saveC();render()}
+ else if(a==='cres'){const p=curP();if(p)setResult(p,b.dataset.r)}
+ else if(a==='ccheat'){const p=curP(),on=b.getAttribute('aria-pressed')!=='true';if(p)p.ms.forEach(m=>patchMistake(m.id,{cheat:on}))}
+ else if(a==='cskip'||a==='cnext'){C.i++;const p=curP();C.tw=p?p.n:0;toStep(0)}
+ else if(a==='ccopy'){const p=curP(),t='Write twins for Correct mode: '+LABEL[C.s]+(p.paper?' '+p.paper:'')+' · '+p.t;const ok=()=>toast('Copied, paste it into the chat');try{navigator.clipboard.writeText(t).then(ok,()=>toast(t))}catch(e){toast(t)}}
+}
+document.addEventListener('toggle',e=>{const k=e.target&&e.target.dataset&&e.target.dataset.k;if(k&&ui.corr){ui.corr.open[k]=e.target.open;saveC()}},true);
+document.addEventListener('input',e=>{const k=e.target&&e.target.dataset&&e.target.dataset.cv;if(k&&ui.corr){ui.corr.vals[k]=e.target.value;saveC()}});
 
 function render(){
  allCache=null;dirty=false;
  {const f=document.querySelector&&document.querySelector('form[data-form=mistake]');if(f&&ui.mform){const fd=new FormData(f);ui.mform.vals={paper:fd.get('paper'),topic:fd.get('topic'),what:fd.get('what'),fix:fd.get('fix')}}}
  tabs();
- if(ui.tab==='today')renderToday();else if(ui.tab==='plan')renderPlan();else renderCourse(ui.tab);
+ if(ui.tab==='today')renderToday();else if(ui.tab==='plan')renderPlan();else if(ui.corr&&ui.corrOpen&&ui.corr.s===ui.tab)renderCorr();else renderCourse(ui.tab);
  document.title=(ui.tab==='today'||ui.tab==='plan'?'My Lernphase':LABEL[ui.tab]+' · My Lernphase');
 }
 function soft(){if(typing())dirty=true;else render()}
@@ -1092,7 +1438,8 @@ function go(tab){ui.tab=tab;ST.set('tab',tab);ui.scoreEdit=null;ui.sure=null;ren
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-act]');if(!b)return;
  const a=b.dataset.act;
- if(a==='tab')go(b.dataset.tab);
+ if(/^c(sel|more|open|start|resume|pause|quit|step|rev|tf|res|cheat|skip|next|copy)$/.test(a))corrAct(a,b);
+ else if(a==='tab')go(b.dataset.tab);
  else if(a==='day'){ui.view=b.dataset.day;renderToday.center=true;if(ui.tab!=='today')go('today');else render()}
  else if(a==='today'){ui.view=todayK();renderToday.center=true;render()}
  else if(a==='tick')toggle(b.dataset.id,b.getAttribute('aria-pressed')==='true');
