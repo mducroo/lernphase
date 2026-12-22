@@ -432,7 +432,7 @@ dialog .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;flex-
     <button class="b" id="shx" type="button">Close</button>
   </div>
 </dialog>
-<script src="twins.js?v=1"></script>
+<script src="twins.js?v=2"></script>
 <script>
 {
 const SUB={d:['DM','var(--dm)'],e:['EProg','var(--ep)'],a:['AuD','var(--au)'],l:['LinAlg','var(--la)'],'':['','var(--nil)']};
@@ -1232,7 +1232,7 @@ function renderCorr(){
  if(!p){
   if(C.i<C.q.length){C.i++;C.step=0;saveC();return renderCorr()}
   const P=patterns(s),R=C.q.map(id=>[P.find(x=>x.id===id),C.res[id]]).filter(x=>x[0]);
-  $('main').innerHTML='<div class="cses" style="'+cv(s)+'"><div class="card cfin"><h2>Session done</h2><ul class="cr">'+R.map(([x,r])=>'<li class="'+(r||'')+'"><span class="st">'+(r==='passed'?CK:r==='failed'?'↻':'–')+'</span><div><b>'+esc(x.t)+'</b><span>'+(r==='passed'?'Redone, ticked off in the log':r==='failed'?'Back on '+esc(dayShort(x.tw&&x.tw.back||nextBack(s)))+(x.twins.length>1?' with the other twin':''):'Skipped')+'</span></div></li>').join('')+'</ul><p class="cxi">'+(P.some(x=>!x.done&&!C.q.includes(x.id))?'The rest stays in the log for a light day. You don\'t have to do it today.':'')+'</p><div class="acts"><button class="b" data-act="cquit">Back to '+LABEL[s]+'</button></div></div></div>';
+  $('main').innerHTML='<div class="cses" style="'+cv(s)+'"><div class="card cfin"><h2>Session done</h2><ul class="cr">'+R.map(([x,r])=>'<li class="'+(r||'')+'"><span class="st">'+(r==='passed'?CK:r==='failed'?'↻':'–')+'</span><div><b>'+esc(x.t)+'</b><span>'+(r==='passed'?'Redone, ticked off in the log':r==='failed'?'Back on '+esc(dayShort(x.tw&&x.tw.back||nextBack(s)))+(x.twins.length>1?' with a different twin':''):'Skipped')+'</span></div></li>').join('')+'</ul><p class="cxi">'+(P.some(x=>!x.done&&!C.q.includes(x.id))?'The rest stays in the log for a light day. You don\'t have to do it today.':'')+'</p><div class="acts"><button class="b" data-act="cquit">Back to '+LABEL[s]+'</button></div></div></div>';
   return;
  }
  const T=p.twins.length?p.twins[C.tw%p.twins.length]:null,lim=stepLimit(p,C);
@@ -1258,7 +1258,7 @@ function renderCorr(){
  }else if(C.step===2){
   if(T){
    const seen=p.n>=p.twins.length;
-   h+='<div class="kk">'+esc(T.src)+' · same trick, no notes</div>'+(seen?'<p class="hintb">You\'ve had both twins once. Ask Claude for a fresh one if you remember this too well.</p>':'')+'<div class="cq solo"><div class="tx-b">'+tx(T.q)+'</div></div>';
+   h+='<div class="kk">'+esc(T.src)+' · same trick, no notes</div>'+(seen?'<p class="hintb">You\'ve had every twin for this once. Ask Claude for a fresh one if you remember this too well.</p>':'')+'<div class="cq solo"><div class="tx-b">'+tx(T.q)+'</div></div>';
    if(T.fields)h+='<div class="cfs">'+T.fields.map((f,i)=>{const v=C.vals['f'+i]||'',ok=C.rev&&fieldOk(f,v);return '<label class="cf'+(C.rev?ok?' ok':' no':'')+'"><span class="tx-b">'+tx(f[0])+'</span><span class="cfi"><input data-cv="f'+i+'" value="'+esc(v)+'" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"'+(C.rev?' readonly':'')+(f[1]==='num'?' inputmode="decimal"':' placeholder="'+(f[1]==='set'?'separate with spaces':'')+'"')+'>'+(C.rev?'<em>'+(ok?CK:'→ '+esc(f[2][0].replace(/ /g,f[1]==='set'||/^\d/.test(f[2][0])?', ':' ')))+'</em>':'')+'</span></label>'}).join('')+'</div>';
    if(T.tf)h+='<div class="cfs">'+T.tf.map((c,i)=>{const v=C.vals['t'+i],ok=v===String(c[1]);return '<div class="ct'+(C.rev?ok?' ok':' no':'')+'"><div class="tx-b">'+tx(c[0])+'</div><div class="tfb">'+[['true','True'],['false','False']].map(b=>'<button class="tgl" data-act="ctf" data-i="'+i+'" data-v="'+b[0]+'" aria-pressed="'+(v===b[0])+'"'+(C.rev?' disabled':'')+'>'+b[1]+'</button>').join('')+'</div>'+(C.rev?'<div class="why tx-b">'+tx('**'+(c[1]?'True.':'False.')+'** '+c[2])+'</div>':'')+'</div>'}).join('')+'</div>';
    if(!C.rev)h+='<div class="acts"><button class="b" data-act="crev">'+(T.must?'Written down, check it':'Check')+'</button></div>';
@@ -1274,7 +1274,7 @@ function renderCorr(){
   }else h+='<div class="kk">No twin for this one yet</div><p class="cxi">Copy the request and paste it into the chat. Claude writes a new task with the same trick, and it shows up here.</p><div class="acts"><button class="b soft" data-act="ccopy">Copy request</button></div><div class="kk">Did the redo work without notes?</div><div class="acts vd"><button class="b soft" data-act="cres" data-r="failed">Not yet</button><button class="b soft" data-act="cres" data-r="passed">Yes</button></div>';
  }else{
   const r=C.res[p.id],where=CHEAT[s]?'cheatsheet':s==='a'?'head, there are no aids in AuD':'EProg template';
-  h+='<div class="cres '+r+'">'+(r==='passed'?CK+'<b>Ticked off as redone</b>':'<i>↻</i><b>Back on '+esc(dayShort(p.tw&&p.tw.back||nextBack(s)))+(p.twins.length>1?' with the other twin':'')+'</b>')+'</div>';
+  h+='<div class="cres '+r+'">'+(r==='passed'?CK+'<b>Ticked off as redone</b>':'<i>↻</i><b>Back on '+esc(dayShort(p.tw&&p.tw.back||nextBack(s)))+(p.twins.length>1?' with a different twin':'')+'</b>')+'</div>';
   h+='<div class="kk">'+(CHEAT[s]?'One line for the cheatsheet':s==='a'?'One line to know by heart':'One line for the EProg template')+'</div><div class="rule tx-b">'+(p.rule?tx(p.rule):p.ms.map(m=>m.fix?'<p>'+esc(m.fix)+'</p>':'').join('')||'<p>Write down the rule that would have caught it.</p>')+'</div>';
   if(CHEAT[s]&&p.ms.length){const on=p.ms.every(m=>m.cheat);h+='<div class="mtg"><button class="tgl" data-act="ccheat" aria-pressed="'+on+'">'+CK+'On my cheatsheet</button></div>'}
   else if(s==='a')h+='<p class="note">Blanked on the algorithm itself? Make an Anki card for it.</p>';

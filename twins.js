@@ -389,7 +389,6 @@ For pairs, $\preceq$ is componentwise. Enter $(a,b)$ as two numbers.`,
 **S1b** In round $i'$ we have $i = 2i' - 1$, for $i' = 1, \dots, \lceil n/2 \rceil$. The k-loop runs for $k = 1, 3, 9, \dots$, that's $\lfloor \log_3 n \rfloor + 1$ calls (for $n = 9$: 1, 3, 9, so 3). Together
 $$\sum_{i'=1}^{\lceil n/2 \rceil} \ \sum_{j=1}^{(2i'-1)^3 + 10} (\lfloor \log_3 n \rfloor + 1).$$
 The sum of the cubes is $\Theta(n^4)$, so $\Theta(n^4 \log n)$.`,
- note:R`These two snippets are from HS25 M2. As far as I can tell, the mock used the same ones.`,
  twins:[
  {src:'New task',min:12,q:R`Write both sums on paper first, then fill in.
 **(1)**
@@ -432,7 +431,6 @@ The sum of the cubes is $\Theta(n^4)$, so $\Theta(n^4 \log n)$.`,
 $$(2k+2)! = (2k+2)(2k+1)(2k)! \overset{\text{IH}}{\ge} (2k+2)(2k+1) \cdot 2^k (k!)^2$$
 $(2k+2)(2k+1) = 2(k+1)(2k+1) \ge 2(k+1)(k+1)$, because $2k + 1 \ge k + 1$. So
 $$(2k+2)! \ge 2(k+1)^2 \cdot 2^k (k!)^2 = 2^{k+1} ((k+1)!)^2.$$`,
- note:R`This is HS25 T1. As far as I can tell, the mock used the same task.`,
  twins:[
  {src:'New task',min:12,q:R`Prove by induction for every integer $n \ge 1$: $(2n)! \le 4^n (n!)^2$.`,
   must:[R`Base case: $2 \le 4$`,R`IH for one fixed $k$`,R`$(2k+2)(2k+1) \le (2k+2)^2 = 4(k+1)^2$`,R`One chain from left to right`],
@@ -455,7 +453,6 @@ $$(2k+2)! \ge 2(k+1)^2 \cdot 2^k (k!)^2 = 2^{k+1} ((k+1)!)^2.$$`,
 **2) Edges:** directed, unweighted. For every cell $(i,j)$ and every direction in $A[i,j]$, an edge from the neighbour in that direction to $(i,j)$. $u \to v$ means "$u$ must be on before $v$". Each cell has at most 4 incoming edges, so $|E| \le 4n^2$.
 **3) Algorithm:** topological sort. It exists, because a valid sequence exists by assumption, and that sequence is a topological order. The computed order is the sequence of moves: when we reach a cell, everything it needs is already on.
 **4) Runtime:** building the graph looks at 4 directions per cell, $O(n^2)$. Topological sort takes $O(|V| + |E|) = O(n^2)$. Total $O(n^2)$, which is best possible, since the output has $n^2$ moves.`,
- note:R`This is HS25 T2. As far as I can tell, the mock used the same task.`,
  twins:[
  {src:'New task',min:15,q:R`A maze is an $m \times n$ grid. Each cell is free or a wall, $(1,1)$ and $(m,n)$ are free. You can step up, down, left and right. Stepping onto a free cell costs nothing, stepping onto a wall cell means you break that wall. What is the smallest number of walls you have to break to get from $(1,1)$ to $(m,n)$? Model it as a graph and give an algorithm that is as fast as possible. Address all 4 boxes.`,
   must:[R`$|V| = mn$, $|E| \le 4mn$`,R`Directed, and the weight depends on the cell you step **onto**: 1 for a wall, 0 for free`,R`Dijkstra, because the weights differ and are ≥ 0`,R`$O(mn \log(mn))$, in $m$ and $n$`],
@@ -473,15 +470,48 @@ $$(2k+2)! \ge 2(k+1)^2 \cdot 2^k (k!)^2 = 2^{k+1} ((k+1)!)^2.$$`,
 {s:'a',paper:'Mock',id:'a-inv',t:'Invariant proofs',
  ids:['6jF6fh2GhQjqFCQ7','6jF6fgxGGgF33727'],
  rule:R`Step: "Let INV(k) hold. In iteration k + 1 the algorithm …", one **case per if-branch**, each ending in INV(k + 1). End: plug in the last k and say why that is the claim, plus why it terminates.`,
- redo:[['T4b',R`Your mock, T4: INV(k) ⇒ INV(k + 1). It was blank, so aim for the first two lines and the cases, not perfection.`],['T4c',R`Conclude correctness from the invariant at the end.`]],
- start:R`"Let $k$ be arbitrary and let INV($k$) hold. Iteration $k+1$ looks at …. **Case 1:** the condition in the if holds. …"`,min:14,
- must:[R`INV($k$) written as an assumption, for an arbitrary $k$`,R`What iteration $k+1$ changes, and what stays the same`,R`One case for "if true" and one for "if false"`,R`T4c: the last $k$ plugged in, then one sentence to the claim`],
- sol:R`**Skeleton for T4b.** Let $0 \le k < \text{last}$ and let INV($k$) hold. In iteration $k+1$ the algorithm looks at one new thing.
-- **Case 1, the condition is false:** nothing changes, so INV($k+1$) is the same statement as INV($k$), plus the new thing, which is fine because the condition was false.
-- **Case 2, the condition is true:** say exactly what changes, and use INV($k$) plus the condition to show that INV($k+1$) holds.
-**Skeleton for T4c.** The loop stops after … iterations, so the algorithm terminates. INV(last) says …. That is exactly the claim, because ….`,
- note:R`The mock's T4 isn't in your project files, so this is only the skeleton. Send me a photo of your redo and I'll grade it.`,
+ redo:[['T4b',R`Moves all zeros of $A[1..n]$ to the end. $A_0$ is the input.
+| w ← 0
+| for k ← 1 to n do
+|   if A[k] ≠ 0 then
+|     w ← w + 1
+|     swap A[w] and A[k]
+INV($k$), after the $k$-th iteration: **(1)** $A[1..w]$ consists exactly of the non-zero elements of $A_0[1..k]$ in their original order, **(2)** $A[w+1..k]$ contains only zeros, **(3)** $A[k+1..n] = A_0[k+1..n]$.
+Prove: if INV($k$) holds for some $0 \le k \le n-1$, then INV($k+1$) holds.`],['T4c',R`Use INV($n$) to prove that the returned array has first all non-zero elements of $A_0$ in their original order, then only zeros.`]],
+ start:R`Let $0 \le k \le n-1$ and let INV($k$) hold. Iteration $k+1$ looks at $A[k+1]$, and by (3) $A[k+1] = A_0[k+1]$. **Case 1:** $A[k+1] = 0$. …`,min:15,
+ must:[R`INV($k$) as an assumption for an arbitrary $k$, and $A[k+1] = A_0[k+1]$ from (3)`,R`Case $A[k+1] = 0$: nothing changes, and all of (1), (2), (3) checked for $k+1$`,R`Case $A[k+1] \ne 0$: what the swap does, and (1), (2), (3) checked again`,R`Why position $k+1$ holds a zero after the swap (or $w = k$ and nothing moved)`,R`T4c: $k = n$ plugged into (1) and (2)`],
+ sol:R`**T4b.** Let $0 \le k \le n-1$, let INV($k$) hold, and let $w$ be its value after iteration $k$. By (3), $A[k+1] = A_0[k+1]$.
+**Case 1: $A[k+1] = 0$.** The algorithm changes nothing.
+- (1) $A_0[1..k+1]$ has the same non-zero elements as $A_0[1..k]$, so $A[1..w]$ is still right.
+- (2) $A[w+1..k]$ contains only zeros and $A[k+1] = 0$, so $A[w+1..k+1]$ contains only zeros.
+- (3) $A[k+2..n]$ is unchanged.
+**Case 2: $A[k+1] \ne 0$.** $w$ grows by 1, and $A[w+1]$ and $A[k+1]$ are swapped (with the old $w$).
+- (1) $A[1..w]$ is unchanged, and $A[w+1]$ is now $A_0[k+1]$, the last non-zero element of $A_0[1..k+1]$. So the order is right.
+- (2) We need zeros in $A[w+2..k+1]$. If $w = k$, this range is empty. If $w < k$, $A[w+1]$ was 0 by INV($k$), and that zero is now at position $k+1$. $A[w+2..k]$ is unchanged, so only zeros.
+- (3) Only positions $w+1$ and $k+1$ changed, and both are at most $k+1$. So $A[k+2..n]$ is unchanged.
+In both cases INV($k+1$) holds.
+**T4c.** The loop ends after iteration $n$, so INV($n$) holds. By (1), $A[1..w]$ is exactly the non-zero elements of $A_0[1..n] = A_0$ in their original order. By (2), $A[w+1..n]$ contains only zeros. Together that's the whole array, which proves the claim.`,
  twins:[
+ {src:'New task, same format as the mock',min:15,q:R`Input: an array $A[1..n]$ and a number $p$. $A_0$ is the input.
+| w ← 0
+| for k ← 1 to n do
+|   if A[k] ≤ p then
+|     w ← w + 1
+|     swap A[w] and A[k]
+| return A
+INV($k$), after the $k$-th iteration: **(1)** all elements of $A[1..w]$ are $\le p$, **(2)** all elements of $A[w+1..k]$ are $> p$, **(3)** $A[k+1..n] = A_0[k+1..n]$.
+- Prove INV(0).
+- Prove: INV($k$) ⇒ INV($k+1$) for $0 \le k \le n-1$.
+- What does INV($n$) say about the returned array?`,
+  must:[R`INV(0): both ranges are empty and $A = A_0$`,R`Two cases, each with (1), (2) **and** (3)`,R`In the swap case: the element that lands on position $k+1$ is $> p$, or $w = k$`,R`End: first all elements $\le p$, then all elements $> p$`],
+  sol:R`**INV(0).** $w = 0$, so $A[1..0]$ is empty and (1) and (2) hold. Nothing has changed yet, so (3) holds.
+**Step.** Let INV($k$) hold and let $w$ be the value after iteration $k$.
+**Case 1: $A[k+1] > p$.** Nothing changes. (1) stays true. (2) $A[w+1..k]$ is $> p$ and so is $A[k+1]$. (3) $A[k+2..n]$ is unchanged.
+**Case 2: $A[k+1] \le p$.** $A[w+1]$ and $A[k+1]$ are swapped, and $w$ grows by 1.
+- (1) $A[1..w]$ is unchanged, and the new $A[w+1]$ is $\le p$.
+- (2) If $w = k$, the range $A[w+2..k+1]$ is empty. Otherwise the old $A[w+1]$ was $> p$ by INV($k$) and is now at position $k+1$, and $A[w+2..k]$ is unchanged.
+- (3) Positions after $k+1$ weren't touched.
+**End.** INV($n$): $A[1..w]$ has only elements $\le p$, and $A[w+1..n]$ only elements $> p$. So the array is split at $p$. (Swaps only move elements around, so none get lost.)`},
  {src:'New task',min:15,q:R`Input: an array $A[1..n]$ of numbers, $n \ge 1$.
 | m ← A[1]; c ← 1
 | for i ← 2, …, n do
@@ -518,24 +548,31 @@ INV($k$): after $k$ rounds, $S$ contains exactly the vertices that $s$ reaches w
 
 {s:'a',paper:'Mock',id:'a-treedp',t:'DP on trees',
  ids:['6jF6fgxWQhQJR8cf','6jF6fh4Jq8mJMf37'],
- rule:R`**1)** One sentence: what is M[v]? **2)** Its value at a leaf, from that sentence. **3)** M[v] from M[children]. If no M[·] is on the right side, it isn't a recursion. Order: children before parents.`,
- redo:[['T5a',R`Your mock, T5a: the base case. Say the meaning of the entry out loud for a tree that is a single leaf, then read off the value.`],['T5b',R`T5b: fill the boxes again. Which of them have to contain the table at a child?`]],
- start:R`A subtree that is one single leaf has 1 vertex and 0 edges.`,min:10,
- must:[R`The value at a leaf follows from the meaning`,R`The recursion uses the table entries of the children`,R`Every case of the choice at $v$ is covered (use $v$ / don't use $v$)`],
- sol:R`**How to check your own boxes:** draw a root with two leaves and calculate the table by hand from the meaning. Then plug the same tree into your recursion. If the numbers differ, or if you never needed a child's entry, a box is wrong.`,
- note:R`The mock's T5 isn't in your project files, so there is no model solution here. Send me a photo of the task and your redo, and I'll grade it.`,
+ rule:R`**1)** One sentence: what is M[i]? **2)** Value at a leaf, from that sentence. **3)** Is child j still free to choose → **M[j]**. Is j forced → count j itself and go on with the **grandchildren's** M. No M[·] anywhere = no recursion. Order: children before parents.`,
+ redo:[['T5a',R`$M[i]$ = size of a smallest vertex cover of the subtree $T_i$ (every edge needs at least one endpoint in the cover). Which vertices are the base cases, and what is $M$ there?`],['T5b',R`$A[i]$: $i$ is in the cover. $B[i]$: $i$ is not. $C(i)$ = children, $G(i)$ = grandchildren. $M[i] = \min\{A[i], B[i]\}$. Fill all six boxes (0 is allowed):
+$$A[i] = \square + \sum_{j \in C(i)} \square + \sum_{j \in G(i)} \square$$
+$$B[i] = \square + \sum_{j \in C(i)} \square + \sum_{j \in G(i)} \square$$`]],
+ start:R`A subtree that is one single leaf has 1 vertex and 0 edges. How many vertices do you need to cover 0 edges?`,min:10,
+ must:[R`T5a: all leaves, $M = 0$`,R`$A[i]$: $1$, $M[j]$, $0$`,R`$B[i]$: $|C(i)|$, $0$, $M[j]$`,R`Why $B$ jumps to the grandchildren: all children are forced into the cover`],
+ sol:R`**T5a.** The base cases are the leaves. A leaf's subtree has no edges, so the empty set covers it: $M = 0$.
+**T5b.**
+$$A[i] = 1 + \sum_{j \in C(i)} M[j] + \sum_{j \in G(i)} 0$$
+$i$ itself counts 1 and covers all edges to its children. So each child's subtree is free, and we take its best value $M[j]$.
+$$B[i] = |C(i)| + \sum_{j \in C(i)} 0 + \sum_{j \in G(i)} M[j]$$
+$i$ isn't in the cover, so every edge from $i$ to a child has to be covered by that child. All $|C(i)|$ children are forced in. They cover the edges to the grandchildren, so the grandchildren's subtrees are free: $M[j]$ for $j \in G(i)$.
+**Check** with a root and two leaves: $A = 1 + 0 + 0 = 1$, $B = 2$, so $M = 1$. Right, the root alone covers both edges.
+**T5c:** children before parents, for example 1, 4, 5, 3, 7, 2, 6.`,
  twins:[
- {src:'New task',min:15,q:R`$T$ is a rooted tree with root $r$ and $n$ vertices. You pick a set of vertices so that no picked vertex is the parent of another picked one. How many can you pick at most? Use two tables:
-$I[v]$ = most picked vertices in the subtree of $v$ if $v$ **is** picked,
-$O[v]$ = the same if $v$ is **not** picked.
-Give the values at a leaf, both recursions, the order, the answer and the runtime.`,
-  fields:[[R`$I$ and $O$ at a leaf`,'text',['1 0']],[R`Answer for a root with 3 children, where each child has 1 child (7 vertices)`,'num',['4']]],
-  must:[R`$I[v] = 1 + \sum_c O[c]$`,R`$O[v] = \sum_c \max(I[c], O[c])$`,R`Children before parents, answer $\max(I[r], O[r])$`,R`$O(n)$, because every vertex is looked at once by its parent`],
-  sol:R`**Leaf:** $I = 1$, $O = 0$.
-**Recursion** (sums over the children $c$ of $v$): if $v$ is picked, no child may be: $I[v] = 1 + \sum_c O[c]$. If not, every child is free to choose: $O[v] = \sum_c \max(I[c], O[c])$.
-**Order:** children before parents, for example DFS post-order. **Answer:** $\max(I[r], O[r])$.
-**Runtime:** every vertex is used once, by its parent, so $O(n)$.
-**Example:** leaves $(I,O) = (1,0)$. Each child of the root: $I = 1 + 0 = 1$, $O = 1$. Root: $I = 1 + 3 \cdot 1 = 4$, $O = 3$. Answer 4.`},
+ {src:'New task, same format as the mock',min:15,q:R`$T$ is a rooted tree. A set of vertices is **independent** if no edge has both endpoints in it. $M[i]$ = size of a **largest** independent set in the subtree $T_i$. $A[i]$: $i$ is in the set. $B[i]$: $i$ is not. $M[i] = \max\{A[i], B[i]\}$. Fill all six boxes on paper:
+$$A[i] = \square + \sum_{j \in C(i)} \square + \sum_{j \in G(i)} \square$$
+$$B[i] = \square + \sum_{j \in C(i)} \square + \sum_{j \in G(i)} \square$$
+Then calculate $M$ for this tree: 6 has the children 2 and 7, 2 has the children 4, 5 and 3, and 3 has the child 1.`,
+  fields:[[R`$M$ at a leaf`,'num',['1']],[R`$M[2]$`,'num',['3']],[R`$M[6]$`,'num',['4']]],
+  must:[R`$A[i]$: $1$, $0$, $M[j]$`,R`$B[i]$: $0$, $M[j]$, $0$`,R`Every child calculated before its parent`],
+  sol:R`**Leaf:** one vertex, no edges, so take it: $M = 1$.
+**A:** $i$ is in the set, so no child may be. The grandchildren's subtrees are free: $A[i] = 1 + \sum_{j \in C(i)} 0 + \sum_{j \in G(i)} M[j]$.
+**B:** $i$ isn't in the set, so every child's subtree is free: $B[i] = 0 + \sum_{j \in C(i)} M[j] + \sum_{j \in G(i)} 0$.
+**Tree:** $M[1] = M[4] = M[5] = M[7] = 1$. $M[3] = \max\{1, 1\} = 1$. $M[2] = \max\{1 + M[1],\ M[4] + M[5] + M[3]\} = \max\{2, 3\} = 3$. $M[6] = \max\{1 + M[4] + M[5] + M[3],\ M[2] + M[7]\} = \max\{4, 4\} = 4$.`},
  {src:'New task',min:15,q:R`$T$ is a rooted tree, and every vertex $v$ has a value $x(v)$ that can be negative. Find the largest possible sum of the values of a connected, nonempty set of vertices. Use $S[v]$ = the largest sum of a connected set in the subtree of $v$ that **contains** $v$. Give the value at a leaf, the recursion, the order, the answer and the runtime.`,
   fields:[[R`Root value −1, two children with values 5 and −2, and the child −2 has one child with value 4. $S$ at the root`,'num',['6']],[R`The answer for this tree`,'num',['6']]],
   must:[R`Leaf: $S[v] = x(v)$, even if it's negative`,R`$S[v] = x(v) + \sum_c \max(0, S[c])$`,R`Answer is the maximum over **all** $v$, not only the root`,R`$O(n)$`],
@@ -552,7 +589,6 @@ Give the values at a leaf, both recursions, the order, the answer and the runtim
  must:[R`#3: false, $2^{5n} = 32^n$`,R`#4: true, the quotient is at least $\frac{c}{d} \cdot 1.5^n$`],
  sol:R`**#3 False.** $2^{5n} = 32^n$, and $\frac{32^n}{2^n} = 16^n \to \infty$.
 **#4 True.** For large $n$: $a_n \ge c \cdot 3^n$ and $b_n \le d \cdot 2^n$, so $\frac{a_n}{b_n} \ge \frac{c}{d} \cdot \left(\frac{3}{2}\right)^n \ge \frac{c}{d} \cdot 1.3^n$.`,
- note:R`These are the HS25 M1 claims. As far as I can tell, the mock used the same ones.`,
  twins:[
  {src:'New task',min:6,q:R`True or false? One line of reason for each on paper. All sequences are positive.`,
   tf:[[R`$3^{2n} \le O(3^n)$`,false,R`$3^{2n} = 9^n$ grows faster than any constant times $3^n$.`],[R`$3^{n+2} = \Theta(3^n)$`,true,R`$3^{n+2} = 9 \cdot 3^n$, only a constant factor.`],[R`$a_n \ge \Omega(n^3)$ and $b_n \le O(n^2)$ imply $\frac{a_n}{b_n} \ge \Omega(n)$`,true,R`Lower bound on top, upper bound on the bottom.`],[R`$a_n \le O(n^3)$ and $b_n \le O(n^2)$ imply $\frac{a_n}{b_n} \le O(n)$`,false,R`$b_n$ can be tiny: $a_n = n^3$, $b_n = 1$.`],[R`$\log_2(n^5) = \Theta(\log_2 n)$`,true,R`$\log_2(n^5) = 5 \log_2 n$.`]]},
@@ -567,7 +603,6 @@ Give the values at a leaf, both recursions, the order, the answer and the runtim
  must:[R`T3a: false, with two concrete walks and why no shift or reversal turns one into the other`,R`T3b: true, every degree is at least 3, then the sum of the degrees`],
  sol:R`**T3a False.** Two triangles $a, b, c$ and $a, d, e$ that share $a$. $T = (a, b, c, a, d, e, a)$ and $T' = (a, b, c, a, e, d, a)$ are both closed Eulerian walks. A shift keeps the direction of both triangles, and walking backwards flips the direction of both. $T'$ goes through the first triangle the same way as $T$, but through the second one the other way round. So neither turns $T$ into $T'$.
 **T3b True.** Suppose some vertex $v$ has $\deg(v) \le 2$. Delete all edges at $v$ (and any other edges, so that it's exactly two distinct ones, $|E| \ge 2$ allows that). Now $v$ is isolated, and since $|V| \ge 3$ the graph isn't connected. Contradiction to the hypothesis. So every vertex has degree at least 3, and $2|E| = \sum_v \deg(v) \ge 3|V|$.`,
- note:R`These are the HS25 T3 claims. As far as I can tell, the mock used the same ones.`,
  twins:[
  {src:'New task',min:12,q:R`Proof or counterexample? $G = (V, E)$ is undirected and connected with $|V| \ge 3$.
 - **(1)** If deleting any single edge always leaves $G$ connected, then $|E| \ge |V|$.
@@ -592,7 +627,7 @@ Give the values at a leaf, both recursions, the order, the answer and the runtim
  sol:R`The parent of 1 has only one child left. Its neighbour has the leaves 3, 4 (two children), so the two nodes merge. The separator 2 from the root moves down between them.
 ^tree ["4",[["2, 3",["1","3","4"]],["5, 6",["5","6","7"]]]]
 **About the deleted key:** 2 may stay as a separator. The Skript (5.3) says a separator can be a key, but doesn't have to be. $1 \le 2 < 3$ is fine. What isn't fine is a root with 2 children and 2 separators.`,
- note:R`This is HS25 M5. As far as I can tell, the mock used the same tree. Your log counts the leftover 2 as a mistake, but by the Skript that part is allowed.`,
+ note:R`Your log counts the leftover 2 as a mistake, but by the Skript that part is allowed.`,
  twins:[
  {src:'New task',min:9,q:R`Start with this tree. First delete **3**. Then delete **12** from the result.
 ^tree ["6",[["3",["3","6"]],["8, 10",["8","10","12"]]]]`,
@@ -610,11 +645,16 @@ Give the values at a leaf, both recursions, the order, the answer and the runtim
 {s:'a',paper:'Mock',id:'a-mst',t:'MST: arguing with cut and cycle',
  ids:['6jF6fgmprMw5MQff'],
  rule:R`Not in the MST: **name the cycle**, list its weights, "e is strictly the most expensive edge on it" (Kreisregel 12.9). In the MST: **name S**, "e is the cheapest edge leaving S" (Schnittregel 12.8).`,
- redo:[['S4b',R`Your mock, S4b: argue again about the edge $\{f,h\}$. Write the cycle down as a list of vertices, with every weight.`]],
- start:R`"The edge {f, h} is on the cycle f – … – h – f with the weights …"`,min:5,
- must:[R`The cycle, vertex by vertex`,R`All weights on it`,R`"strictly the most expensive", then the name of the rule`],
- sol:R`**Pattern:** "$e$ is on the cycle $C = (\dots)$ with the weights …. $e$ is strictly the most expensive edge of $C$. By the Kreisregel (Theorem 12.9), $e$ isn't in the MST." Three sentences are enough.`,
- note:R`The mock's S4 graph isn't in your project files, so this is only the pattern.`,
+ redo:[['S4b',R`Draw the graph first: an outer square $a, b, d, c$ and an inner square $e, f, h, g$.
+Outer: ab 4 · bd 12 · dc 12 · ca 6
+Inner: ef 1 · fh 11 · hg 8 · ge 6
+Between: ae 5 · bf 2 · cg 6 · dh 9
+Is there a minimum spanning tree that contains $\{f, h\}$? If yes, draw it. If no, give an argument.`]],
+ start:R`No. The edge $\{f, h\}$ is on the cycle $f, e, g, h, f$ with the weights …`,min:6,
+ must:[R`The cycle $f, e, g, h, f$, vertex by vertex`,R`Its weights 1, 6, 8, 11`,R`"$\{f,h\}$ is **strictly** the most expensive edge on it", then the name of the rule`],
+ sol:R`**No.** $\{f,h\}$ is on the cycle $(f, e, g, h, f)$ with the weights 1, 6, 8 and 11. With 11 it's strictly the most expensive edge of this cycle. By the Kreisregel (Theorem 12.9), it's in no minimum spanning tree.
+**The same without the rule:** suppose an MST contains $\{f,h\}$. Remove it, and the tree splits into two parts, one with $f$ and one with $h$. The rest of the cycle, $f, e, g, h$, connects the two parts again through one of its edges, which costs at most 8. That gives a spanning tree that is cheaper by at least 3. Contradiction.
+"Strictly" matters here, because the graph has equal weights (three times 6, twice 12).`,
  twins:[
  {src:'New task',min:10,q:R`Draw the graph with the vertices $a, b, c, d, e$ and the edges
 ab 4 · ae 5 · be 9 · bc 7 · cd 3 · de 6 · bd 8
@@ -635,13 +675,13 @@ ab 4 · ae 5 · be 9 · bc 7 · cd 3 · de 6 · bd 8
 {s:'a',paper:'Mock',id:'a-algo',t:'Which algorithm, how fast',
  ids:['6jF6fh4Cr2PrqqH7','6jF6fh5W56QHGwxf','6jF6fh8xHrvMW437'],
  rule:R`"Can it be done in …?" → look for the simplest algorithm first. Unweighted → **BFS**. InsertionSort: O(n log n) comparisons, plus one swap for every pair in the wrong order, so count those pairs.`,
- redo:[['M2 #1',R`True or false: in a max-heap with $n$ elements, you can find the $i$-th largest element in $O(i \log n)$. You may change the heap.`],['M2 #2',R`$m = \lceil \log_2 \log_2 n \rceil$, $n \ge 27$. True or false: InsertionSort needs at most $O(n \log n)$ for $[m-1, m-2, \dots, 1, m, m+1, \dots, n]$.`],['P3',R`Your P3 was right with Dijkstra. Which algorithm fits a graph without weights, and what's its runtime?`]],
+ redo:[['M2 #1',R`True or false: in a max-heap with $n$ elements, you can find the $i$-th largest element in $O(i \log n)$. You may change the heap.`],['M2 #2',R`$m = \lceil \log_2 \log_2 n \rceil$, $n \ge 27$. True or false: InsertionSort needs at most $O(n \log n)$ for $[m-1, m-2, \dots, 1, m, m+1, \dots, n]$.`],['P3',R`Erdős number: $n$ authors, papers with $k$ authorships in total. Which graph and which algorithm give $O(n + k)$, and how do you read off the answer?`]],
  start:R`#2: how many pairs are in the wrong order? Only the first $m-1$ numbers matter.`,min:6,
- must:[R`#1: true, extractMax $i$ times`,R`#2: true, fewer than $m^2$ wrong pairs`,R`P3: BFS, $O(|V| + |E|)$`],
+ must:[R`#1: true, extractMax $i$ times`,R`#2: true, fewer than $m^2$ wrong pairs`,R`P3: vertices for authors **and** papers, BFS, distance ÷ 2`],
  sol:R`**#1 True.** Call extractMax $i$ times, $O(\log n)$ each. The $i$-th result is the answer.
 **#2 True.** Only pairs among the first $m - 1$ numbers are in the wrong order, fewer than $m^2 = O((\log\log n)^2)$. So there are hardly any swaps, and the comparisons are $O(n \log n)$ anyway.
-**P3** BFS, $O(|V| + |E|)$. Dijkstra has an extra log factor.`,
- note:R`#1 and #2 are HS25 M3 claims. Your log says InsertionSort is Θ(n + wrong pairs). The Skript's version (3.3) uses binary search, so it's O(n log n) comparisons plus the swaps.`,
+**P3** One vertex per author and one per paper, an edge between an author and each of their papers. That's $k$ edges, and at most $k$ papers. BFS from author 0. Two co-authors are 2 edges apart, so the Erdős number is the distance divided by 2, or −1 if the vertex isn't reached. $O(n + k)$. Dijkstra on the same graph is correct too, but has an extra log factor, and there are no weights to justify it.`,
+ note:R`Your log says InsertionSort is Θ(n + wrong pairs). The Skript's version (3.3) uses binary search, so it's O(n log n) comparisons plus the swaps.`,
  twins:[
  {src:'New task',min:7,q:R`True or false? One line of reason for each on paper.`,
   tf:[[R`In a max-heap with $n \ge 3$ elements, the second largest element can be found in $O(1)$.`,true,R`It's one of the two children of the root.`],[R`In an undirected graph without weights, the shortest paths from $s$ to all vertices can be found in $O(|V| + |E|)$.`,true,R`BFS.`],[R`For $[2, 1, 4, 3, 6, 5, \dots, n, n-1]$ ($n$ even), InsertionSort makes only $O(n)$ swaps.`,true,R`Exactly $n/2$ pairs are in the wrong order.`],[R`In a max-heap with $n$ elements, the smallest element can be found in $O(\log n)$.`,false,R`It can be any of the about $n/2$ leaves, and all of them have to be checked.`],[R`A comparison-based algorithm can always output the elements of a max-heap in sorted order in $O(n)$.`,false,R`Heapify takes $O(n)$, so this would sort any array in $O(n)$. Impossible, sorting needs $\Omega(n \log n)$ comparisons.`]]},
