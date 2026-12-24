@@ -442,20 +442,20 @@ const SNAP=[
 ['2026-12-17','6j3GfJCrxXchX327','a','o',1,'CodeExpert: Unbounded Rewards','Bonus · due Fri 18'],
 ['2026-12-17','6j3Jp5XjgpCwF9xf','a','o',1,'CodeExpert: Edges in Some MST','Bonus · due Fri 18'],
 ['2026-12-17','6j3Jp5hjCV7gfPj7','a','o',1,'CodeExpert: Best New Edge','Bonus · due Fri 18'],
-['2026-12-18','6j3HqR3VW355cJRf','e','o',1,'Loop invariants (3 exam tasks)','FS21 A7 · HS21 A5 · HS20 A8 · skip it if you are still sick'],
-['2026-12-18','6j9Q6Gp9MrC66QCf','e','o',1,'Quiz: Loop Invarianten IV + V','Bonus · closes Sun 20 and does not reopen'],
+['2026-12-28','6j3HqR3VW355cJRf','e','o',1,'Loop invariants (3 exam tasks)','HS21 (1) A5 · FS22 A3 · FS20 A6'],
+['2026-12-28','6j9Q6Gp9MrC66QCf','e','o',1,'Quiz: Loop Invarianten IV + V','Practice, no deadline anymore'],
 ['2026-12-19','6j73F2fxp22xCCXf','a','x',150,'AuD mock Part I (paper)','This year\'s exact format · 2½ h hard timer'],
 ['2026-12-19','6j5xC6F7mvxVrvgf','a','o',1,'AuD mock review · Part II (Moodle)','Part II /44 + Part I → /120 · 2 weakest topics → Sunday'],
 ['2026-12-20','6j3HqR4PH8HvQxMf','e','o',1,'Inheritance: which method runs?','Only if you feel ok · HS18 A4 · HS19 A3 · FS20 A4'],
 ['2026-12-20','6j3Jp2vRm8jFfRr7','l','o',.5,'Q12','LinAlg quiz · only if you feel ok'],
 ['2026-12-20','6j9Q6H87Hxm9xc7f','l','o',.5,'Q7','LinAlg quiz · only if you feel ok'],
 ['2026-12-21','6j3GfJRJh62r8GWf','d','x',0,'HS22 timed','First DM run · cheatsheet: whatever version you have'],
-['2026-12-21','6j3GfJP98RVvGg97','e','x',0,'FS19 timed','First EProg run · the sheet says Eclipse, use IntelliJ'],
+['2026-12-28','6j3GfJP98RVvGg97','e','x',0,'FS19 timed','First EProg run · the sheet says Eclipse, use IntelliJ'],
 ['2026-12-22','6j3GfJV7jpPJMh7f','a','x',0,'HS22 timed','First AuD run'],
 ['2026-12-22','6j3GfJRGWMgv8QHf','l','x',0,'HS19 timed','First LinAlg run · old notation: im(A) = C(A)'],
 ['2026-12-23','6j5xFj9VgXgmHvFf','','o',1,'Diagnostics debrief','Score + where the time went, per subject · top-3 weak topics → send me'],
 ['2026-12-23','6j9hFmxHjV9rgxM7','','L',3,'Light day · last one before the break','Redo every lost point from Mon + Tue, from scratch · Code Expert: Longest Alternating Subarray (PP2)'],
-['2026-12-24','6j9h6q63338hpcJ7','','B',0,'Break','No study until Sat 2 Jan. In bed by 23:30 on Fri 1 Jan.'],
+['2026-12-24','6j9h6q63338hpcJ7','','B',0,'Break','No study until Sat 2 Jan, except Mon 28 Dec. In bed by 23:30 on Fri 1 Jan.'],
 ['2027-01-02','6j9Q6H9P2Jm9XfC7','l','o',.5,'Q8','LinAlg quiz'],
 ['2027-01-02','6j9Q6HC6jG6Mc4Ff','l','o',.5,'Q9','LinAlg quiz'],
 ['2027-01-02','6j3Jp2r9vQRVrh67','l','o',.5,'Q13','LinAlg quiz · the last one'],
@@ -600,11 +600,14 @@ function tasksFor(k){
  return out.sort((a,b)=>(KORD[a.k]-KORD[b.k])||(a.k==='xp'?a.t.localeCompare(b.t):0));
 }
 
+// Christmas break; a day in it that has tasks in Todoist (Mon 28 Dec) is a normal study day
+const inBreak=k=>k>='2026-12-24'&&k<='2027-01-01';
+const breakStudy=()=>{const out=[];for(let k='2026-12-24';inBreak(k);k=addD(k,1))if(info(k).type!=='break')out.push(k);return out};
 function info(k){
  const tasks=tasksFor(k);
  if(k<FIRST)return {type:'none',tasks};
  if(k>LAST)return {type:'done',tasks};
- if(k>='2026-12-24'&&k<='2027-01-01')return {type:'break',tasks};
+ if(inBreak(k)&&!tasks.some(t=>t.k!=='B'&&t.k!=='i'))return {type:'break',tasks};
  if(EXAMS[k])return {type:'exam',tasks,subs:[EXAMS[k][0]]};
  const ex=tasks.filter(t=>t.k==='x'||t.k==='xp');
  const subs=ORDER.filter(s=>ex.some(t=>t.s===s));
@@ -700,14 +703,16 @@ function build(k){
  }else if(I.type==='sim'){
   const s=I.subs[0],st=(s==='a'||s==='e')?S+30:S;
   rows.push(R(W,st-30,'slim',{title:'Wake up',sub:'Exam-morning routine: daylight, breakfast, no studying'}));
+  if(inBreak(k))rows.push(R(st-50,st-30,'slim',{title:'Anki · AuD deck',sub:'20 min, reviews only'}));
   rows.push(R(st-30,st,'slim',{title:'Set up',sub:'Exam PDF, timer, pens, cheatsheet if allowed, phone in another room'}));
   const x=examRows(W,s,ex(s),st);rows.push(x.row);
   let t=x.end;
-  if(t>=750){rows.push(R(t,t+45,'meal',{title:'Lunch',sub:'Quick, away from the desk'}));t+=45;rows.push(R(t,t+120,'corr',{s}));t+=120}
+  if(t>=750||inBreak(k)){rows.push(R(t,t+45,'meal',{title:'Lunch',sub:'Quick, away from the desk'}));t+=45;rows.push(R(t,t+120,'corr',{s}));t+=120}
   else{rows.push(R(t,t+15,'brk',{title:'Break',sub:'Stand up, water, no phone'}));t+=15;rows.push(R(t,t+120,'corr',{s}));t+=120;rows.push(R(t,t+60,'meal',{title:'Lunch',sub:'Away from the desk'}));t+=60}
   if(others.length)t=blockRows(rows,t,others,false);
-  rows.push(R(t,t+20,'slim',{title:'Anki · AuD deck',sub:'20 min'}));t+=20;
-  rows.push(R(t,null,'stop',{title:'Done for today',sub:'A sim day ends here, even if you feel fine'}));
+  if(inBreak(k))rows.push(R(t,null,'stop',{title:'Done, back to the break',sub:'Nothing more until Sat 2 Jan'}));
+  else{rows.push(R(t,t+20,'slim',{title:'Anki · AuD deck',sub:'20 min'}));t+=20;
+  rows.push(R(t,null,'stop',{title:'Done for today',sub:'A sim day ends here, even if you feel fine'}))}
  }else{
   rows.push(R(W,S-20,'slim',{title:'Wake up',sub:'Daylight first, then breakfast'}));
   rows.push(R(S-20,S,'slim',{title:'Anki · AuD deck',sub:'20 min, the easiest way to start'}));
@@ -881,9 +886,15 @@ function scoreBox(s,p,where){
  return '<button class="b sm '+(where==='hero'?'ghost':'tint')+'" style="'+cv(s)+'" data-act="score" data-s="'+s+'" data-p="'+esc(p)+'">+ Score</button>';
 }
 
+function breakText(k){
+ const d=breakStudy().find(x=>x>k);
+ if(!d)return 'Sleep however you like. Back on Sat 2 Jan with a light day, alarm 08:00. On Fri 1 Jan be in bed by 23:30.';
+ const x=tasksFor(d).find(t=>t.k==='x'),what=x?' ('+LABEL[x.s]+' '+esc(paperOf(x))+')':'';
+ return (addD(k,1)===d?'Tomorrow is the one study day'+what+', so be in bed by 23:30, alarm 08:00.':'Sleep however you like. '+esc(dayShort(d))+' is the one study day'+what+', alarm 08:00.')+' After that it\'s break again until Sat 2 Jan.';
+}
 function heroHTML(B,isToday){
  const I=B.I,k=ui.view;
- if(I.type==='break')return '<div class="hero" style="'+cv('n')+'"><div class="hl">🎄 Break</div><h2>No studying today</h2><p class="hs">Sleep however you like. Back on Sat 2 Jan with a light day, alarm 08:00. On Fri 1 Jan be in bed by 23:30.</p></div>';
+ if(I.type==='break')return '<div class="hero" style="'+cv('n')+'"><div class="hl">🎄 Break</div><h2>No studying today</h2><p class="hs">'+breakText(k)+'</p></div>';
  if(I.type==='done')return '<div class="hero" style="'+cv('n')+'"><div class="hl">🎉 Done</div><h2>All four exams are behind you</h2></div>';
  if(I.type==='none')return '<div class="hero calm"><div class="hl">Not started</div><h2>The plan starts on 15 Dec</h2></div>';
  const rows=B.rows,nowM=nowMin();
@@ -1004,7 +1015,7 @@ function renderPlan(){
   g+='<button class="'+cls.join(' ')+'" style="'+st+'" data-act="day" data-day="'+k+'" aria-label="'+esc(dayLong(k)+', '+typeName(I)+((I.subs||[]).length&&I.type!=='exam'?', '+I.subs.map(s=>LABEL[s]).join(' and '):''))+'"><b>'+d.getDate()+mon+'</b>'+inner+'</button>';
  }
  const leg='<div class="legend">'+COURSES.map(s=>'<span><i style="background:var(--'+s+'-s)"></i>'+LABEL[s]+' paper</span>').join('')+'<span><i style="background:var(--nil);width:8px"></i>Light day</span><span>🎄 Break</span></div>';
- const ml='<ul class="miles">'+MILES.map(m=>'<li class="'+(m[0]<today?'past':'')+'"><span>'+dayShort(m[0]).replace(/^\w+ /,'')+'</span>'+esc(m[1])+'</li>').join('')+'</ul>';
+ const ml='<ul class="miles">'+MILES.concat(breakStudy().map(k=>[k,'One study day in the break'])).sort((a,b)=>a[0]<b[0]?-1:1).map(m=>'<li class="'+(m[0]<today?'past':'')+'"><span>'+dayShort(m[0]).replace(/^\w+ /,'')+'</span>'+esc(m[1])+'</li>').join('')+'</ul>';
  h+='<div class="pg"><div class="card cal"><h2>Every day until the last exam</h2><div class="cg">'+g+'</div>'+leg+'</div><div class="card"><h2>Milestones</h2>'+ml+'</div></div>';
  $('main').innerHTML=h;
 }
